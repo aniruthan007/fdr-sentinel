@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { ClearanceDialog } from "@/components/official/action-dialogs";
 import { CalendarClock, Gavel, ListChecks, ScrollText, ShieldCheck } from "lucide-react";
 import { DataTable } from "@/components/data-table";
+import { RegisterBar } from "@/components/instrument/register-bar";
+import { MaturityOutlook, NeedsIntervention, StateCover } from "@/components/official/oversight";
 import { PortalPage, Section } from "@/components/portal-page";
 import { StatCard } from "@/components/stat-card";
 import { caseColumns, caseHref, clearanceColumns } from "@/components/tables/columns";
@@ -72,13 +74,27 @@ export default function OfficialOverviewPage() {
       }
     >
       {role === "clearance_officer" ? (
-        <Section title="Your queue · outstanding clearances">
+        <Section title="Your queue, outstanding clearances">
           <DataTable columns={clrCols} data={pendingClearances} emptyTitle="No clearances outstanding" />
         </Section>
       ) : (
-        <Section title={`Your queue · ${role ? ROLE_LABELS[role] : ""}`}>
-          <DataTable columns={caseCols} data={queue} onRowClick={(row) => router.push(caseHref(row))} initialSorting={[{ id: "updated", desc: true }]} emptyTitle="Queue is clear" />
-        </Section>
+        <>
+          <RegisterBar english instruments={d.instruments} today={today} onSelect={(state) => router.push(`/official/instruments?state=${state}`)} />
+          <Section title={role === "processing_officer" || role === "approver" ? `Your queue, ${ROLE_LABELS[role]}` : "Open cases"}>
+            <DataTable columns={caseCols} data={queue} onRowClick={(row) => router.push(caseHref(row))} initialSorting={[{ id: "updated", desc: true }]} emptyTitle="Queue is clear" />
+          </Section>
+          <div className="grid gap-x-10 gap-y-10 border-t pt-8 lg:grid-cols-2 xl:grid-cols-[minmax(0,11fr)_minmax(0,12fr)_minmax(0,10fr)]">
+            <Section title="Needs intervention">
+              <NeedsIntervention data={d} today={today} />
+            </Section>
+            <Section title="Maturing in the next 90 days">
+              <MaturityOutlook data={d} today={today} />
+            </Section>
+            <Section title="Cover in force, by state">
+              <StateCover data={d} today={today} />
+            </Section>
+          </div>
+        </>
       )}
     </PortalPage>
   );

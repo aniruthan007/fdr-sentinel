@@ -95,7 +95,7 @@ export function CommandPalette() {
       >
         <Search className="size-3.5" />
         <span className="hidden lg:inline">Search</span>
-        <kbd className="hidden rounded border bg-muted px-1 font-mono text-[10px] lg:inline">⌘K</kbd>
+        <kbd className="hidden rounded border bg-muted px-1 font-mono text-[0.6875rem] lg:inline">⌘K</kbd>
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen} title="Search" description="Jump to a page or record">
         {/* This shadcn CommandDialog does not render the cmdk root itself, so the palette provides it. */}
@@ -119,7 +119,7 @@ export function CommandPalette() {
                   <ListChecks />
                   <span className="font-mono text-xs">{c.ref}</span>
                   <span className="truncate text-muted-foreground">{c.title}</span>
-                  <StatusBadge status={c.status} className="ml-auto h-5 text-[10px]" noHint />
+                  <StatusBadge status={c.status} className="ml-auto h-5 text-[0.6875rem]" noHint />
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -131,7 +131,7 @@ export function CommandPalette() {
                 <CommandItem key={r.id} value={`release ${r.ref} ${d.institutions.find((i) => i.id === r.institutionId)?.name}`} onSelect={() => go(groups.inst ? `/institution/releases/${r.id}` : `/official/releases/${r.id}`)}>
                   <Undo2 />
                   <span className="font-mono text-xs">{r.ref}</span>
-                  <StatusBadge status={r.status} className="ml-auto h-5 text-[10px]" noHint />
+                  <StatusBadge status={r.status} className="ml-auto h-5 text-[0.6875rem]" noHint />
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -144,7 +144,7 @@ export function CommandPalette() {
                   <FileStack />
                   <span className="font-mono text-xs">{i.instrumentNo}</span>
                   {!groups.inst && <span className="text-muted-foreground">{d.institutions.find((x) => x.id === i.institutionId)?.shortName}</span>}
-                  <StatusBadge status={instrumentDisplayStatus(i, today)} className="ml-auto h-5 text-[10px]" noHint />
+                  <StatusBadge status={instrumentDisplayStatus(i, today)} className="ml-auto h-5 text-[0.6875rem]" noHint />
                 </CommandItem>
               ))}
             </CommandGroup>

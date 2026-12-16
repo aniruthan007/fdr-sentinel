@@ -32,12 +32,12 @@ export function RecordHeader({
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 space-y-1.5">
           <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">{eyebrow}</p>
-          <h1 className="text-xl font-semibold tracking-tight text-balance sm:text-2xl">{title}</h1>
+          <h1 className="display text-2xl text-balance sm:text-[1.75rem]">{title}</h1>
           {badges && <div className="flex flex-wrap items-center gap-2 pt-1">{badges}</div>}
         </div>
         {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
       </div>
-      {meta && <dl className="grid grid-cols-2 gap-x-6 gap-y-3 rounded-xl border bg-card px-4 py-3 text-sm shadow-soft sm:grid-cols-4">{meta}</dl>}
+      {meta && <dl className="grid grid-cols-2 gap-x-6 gap-y-3 border-y py-3 text-sm sm:grid-cols-4">{meta}</dl>}
     </header>
   );
 }
@@ -66,32 +66,27 @@ export function ReleaseStepper({ status }: { status: ReleaseStatus }) {
   const idx = status === "rejected" ? PATH.indexOf("approved") : PATH.indexOf(status);
   const off = idx === -1;
   return (
-    <div className="rounded-xl border bg-card px-4 py-3 shadow-soft">
-      <ol className="flex items-center gap-1 overflow-x-auto" aria-label="Release request progress (brief §7.3)">
-        {PATH.map((s, i) => {
-          const label = s === "approved" && status === "rejected" ? "Rejected" : s === "approved" ? "Decision" : STATUS_META[s].label;
-          const done = !off && i < idx;
-          const current = !off && i === idx;
-          return (
-            <li key={s} className="flex shrink-0 items-center gap-1">
-              <span
-                aria-current={current ? "step" : undefined}
-                className={cn(
-                  "flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] whitespace-nowrap",
-                  done && "border-transparent bg-accent text-accent-foreground",
-                  current && (status === "rejected" ? "border-status-danger-border bg-status-danger-bg font-medium text-status-danger" : "border-primary/50 bg-primary text-primary-foreground font-medium"),
-                  !done && !current && "text-muted-foreground",
-                )}
-              >
-                {done && <Check className="size-3" aria-hidden />}
-                {label}
-              </span>
-              {i < PATH.length - 1 && <span className={cn("h-px w-3 shrink-0", done ? "bg-primary/50" : "bg-border")} aria-hidden />}
-            </li>
-          );
-        })}
-      </ol>
-      {off && <p className="mt-2 text-xs text-status-warning">Currently: {STATUS_META[status].label}</p>}
+    <div>
+      <div className="overflow-x-auto">
+        <ol className="flex min-w-[44rem] gap-1" aria-label="Release request progress (brief §7.3)">
+          {PATH.map((s, i) => {
+            const label = s === "approved" && status === "rejected" ? "Rejected" : s === "approved" ? "Decision" : s === "ready_for_decision" ? "Ready for decision" : STATUS_META[s].label;
+            const done = !off && i < idx;
+            const current = !off && i === idx;
+            const rejected = current && status === "rejected";
+            return (
+              <li key={s} aria-current={current ? "step" : undefined} className="min-w-0 flex-1">
+                <span className={cn("block h-1.5", done ? "bg-primary" : rejected ? "bg-status-danger" : current ? "bg-saffron" : "bg-border")} aria-hidden />
+                <span className={cn("mt-2 flex items-start gap-1 text-xs leading-snug", current ? "font-bold" : done ? "" : "text-muted-foreground", rejected && "text-status-danger")}>
+                  {done && <Check className="mt-0.5 size-3 shrink-0 text-primary" strokeWidth={3} aria-label="Done" />}
+                  {label}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      {off && <p className="mt-2 text-sm text-status-warning">Currently: {STATUS_META[status].label}</p>}
     </div>
   );
 }

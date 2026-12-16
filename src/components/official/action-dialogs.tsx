@@ -123,11 +123,11 @@ export function ResolveFindingDialog({ findingId, trigger }: Trigger & { finding
 
 /** The document kind that evidences each checklist item. */
 const EVIDENCE_KIND: Record<string, DocumentRecord["kind"]> = {
-  "A1-01": "fdr_receipt",
-  "A1-02": "affidavit",
-  "A1-03": "letter_of_approval",
-  "A2-01": "fdr_receipt",
-  "A2-02": "bank_confirmation",
+  "DL-01": "fdr_receipt",
+  "DL-02": "affidavit",
+  "DL-03": "letter_of_approval",
+  "RE-01": "fdr_receipt",
+  // RE-02 is left to the officer: the latest bank letter on file may be the original's, and that never carries over.
   "6.46-01": "release_application",
   "6.46-02": "affidavit",
   "6.46-03": "fdr_receipt",

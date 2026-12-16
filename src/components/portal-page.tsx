@@ -3,6 +3,7 @@
 import { Construction } from "lucide-react";
 import { COMPLETED_PHASES, navItemFor } from "@/lib/nav";
 import { PageHeader } from "./page-header";
+import { StatGrid } from "./stat-card";
 
 interface PortalPageProps {
   /** Nav href this page renders; title, summary and roadmap phase come from the nav config. */
@@ -21,7 +22,7 @@ export function PortalPage({ href, stats, actions, children }: PortalPageProps) 
   return (
     <div className="space-y-6">
       <PageHeader title={item?.label ?? ""} description={item?.summary} actions={actions} />
-      {stats && <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{stats}</div>}
+      {stats && <StatGrid>{stats}</StatGrid>}
       {children}
       {item && !COMPLETED_PHASES.has(item.phase) && (
         <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -37,7 +38,7 @@ export function Section({ title, children, aside }: { title: string; children: R
   return (
     <section className="space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold">{title}</h2>
+        <h2 className="text-base font-bold">{title}</h2>
         {aside}
       </div>
       {children}

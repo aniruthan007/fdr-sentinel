@@ -213,7 +213,7 @@ export function RenewDialog({ instrument, trigger }: Trigger & { instrument: Fin
         <section aria-label="Replacement impact preview" className="space-y-2 border-t pt-4">
           <h3 className="text-sm font-semibold">Replacement draft · impact preview</h3>
           <ReplacementImpactView impact={impact} obligationLabel={obligationLabelFor(d, instrument.obligationId)} compact />
-          <p className="text-[11px] text-muted-foreground">You can still submit: an official reviews every finding. Nothing here is a decision.</p>
+          <p className="text-xs text-muted-foreground">You can still submit: an official reviews every finding. Nothing here is a decision.</p>
         </section>
       )}
     </FormDialog>

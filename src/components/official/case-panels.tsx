@@ -25,7 +25,7 @@ import {
 
 export function Panel({ title, icon: Icon, aside, children, className }: { title: string; icon?: typeof Flag; aside?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={cn("rounded-xl border bg-card shadow-soft", className)}>
+    <section className={cn("rounded-xl border bg-card", className)}>
       <header className="flex items-center justify-between gap-2 border-b px-4 py-3">
         <h2 className="flex items-center gap-2 text-sm font-semibold">
           {Icon && <Icon className="size-4 text-muted-foreground" aria-hidden />}
@@ -103,7 +103,7 @@ export function DiscrepancyPanel({
                   <td className="px-4 py-2 text-right" onClick={(e) => e.stopPropagation()}>
                     {r.differs &&
                       (flagged ? (
-                        <span className="text-[11px] text-muted-foreground">Flagged</span>
+                        <span className="text-xs text-muted-foreground">Flagged</span>
                       ) : canRaise && open ? (
                         <RaiseFindingDialog
                           caseId={caseItem.id}
@@ -122,7 +122,7 @@ export function DiscrepancyPanel({
           </tbody>
         </table>
       </div>
-      <p className="border-t px-4 py-2 text-[11px] text-muted-foreground">
+      <p className="border-t px-4 py-2 text-xs text-muted-foreground">
         Differences become review findings, never fraud labels. On record = the official register (obligation amount, institution, lien holder).
       </p>
     </Panel>
@@ -134,14 +134,14 @@ function Cell({ row, value, tone, suffix }: { row: EvidenceRow; value: string | 
     <td className="px-2 py-2">
       <span
         className={cn(
-          "inline-flex max-w-[11rem] items-center gap-1.5 truncate rounded px-1.5 py-0.5 font-mono text-[12px] tabular",
+          "inline-flex max-w-[11rem] items-center gap-1.5 truncate rounded px-1.5 py-0.5 font-mono text-xs tabular",
           tone === "bad" && "bg-status-danger-bg text-status-danger",
           tone === "warn" && "bg-status-warning-bg text-status-warning",
         )}
         title={value ?? undefined}
       >
         {formatFieldValue(row.field, value)}
-        {suffix && <span className="text-[10px] text-muted-foreground">{suffix}</span>}
+        {suffix && <span className="text-[0.6875rem] text-muted-foreground">{suffix}</span>}
       </span>
     </td>
   );
@@ -174,9 +174,9 @@ export function FindingsPanel({ data, caseItem }: { data: DemoData; caseItem: Ve
           {findings.map((f) => (
             <li key={f.id} className="space-y-1.5 px-4 py-3">
               <div className="flex flex-wrap items-center gap-1.5">
-                <StatusBadge status={f.severity} className="h-5 text-[11px]" />
-                <StatusBadge status={f.status} className="h-5 text-[11px]" />
-                <span className="ml-auto text-[11px] text-muted-foreground">
+                <StatusBadge status={f.severity} className="h-5 text-xs" />
+                <StatusBadge status={f.status} className="h-5 text-xs" />
+                <span className="ml-auto text-xs text-muted-foreground">
                   {userName(f.raisedBy)} · <DateText at={f.raisedAt} relative />
                 </span>
               </div>
@@ -238,10 +238,10 @@ export function ChecklistPanel({ data, caseItem }: { data: DemoData; caseItem: V
                 />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm">
-                    <span className="mr-1.5 font-mono text-[11px] text-muted-foreground">{req.code}</span>
+                    <span className="mr-1.5 font-mono text-xs text-muted-foreground">{req.code}</span>
                     {req.label}
                   </p>
-                  <p className="text-[11px] text-muted-foreground" title={req.sourceClause}>
+                  <p className="text-xs text-muted-foreground" title={req.sourceClause}>
                     {CLEARANCE_BACKED.has(req.id)
                       ? "Satisfied by recorded clearances"
                       : REVIEW_BACKED.has(req.id)
@@ -279,7 +279,7 @@ export function ClearancesPanel({ data, releaseRequestId }: { data: DemoData; re
 
   return (
     <Panel title="Clearances, then NOC / sanction" icon={ShieldCheck} aside={<span className="text-xs text-muted-foreground tabular">{done}/{clearances.length} recorded</span>}>
-      <p className="border-b px-4 py-2 text-[11px] text-muted-foreground">
+      <p className="border-b px-4 py-2 text-xs text-muted-foreground">
         Clearance outcomes from PGRC, the Vigilance Cell and other applicable cells/bureaus come first — any can be recorded Not applicable with a
         reason. Then, as separate records, the Approval Bureau NOC (FDR/RPGF) or Council sanction order (RTGS). Default applicability is demo
         configuration; all responses are SIMULATED.
@@ -290,11 +290,11 @@ export function ClearancesPanel({ data, releaseRequestId }: { data: DemoData; re
             <div className="min-w-0 flex-1">
               <p className="flex items-center gap-2 text-sm font-medium">
                 {CLEARANCE_DEPARTMENT_LABELS[c.department]}
-                <span className="rounded border border-dashed px-1 font-mono text-[10px] font-normal text-muted-foreground" title="Mock adapter: no real department system is connected">
+                <span className="rounded border border-dashed px-1 font-mono text-[0.6875rem] font-normal text-muted-foreground" title="Mock adapter: no real department system is connected">
                   {c.source}
                 </span>
               </p>
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {c.reference && <span className="mr-1.5 font-mono text-foreground">{c.reference}</span>}
                 {c.remarks}
                 {c.recordedAt && (
@@ -306,7 +306,7 @@ export function ClearancesPanel({ data, releaseRequestId }: { data: DemoData; re
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <StatusBadge status={c.status} className="h-5 text-[11px]" />
+              <StatusBadge status={c.status} className="h-5 text-xs" />
               {canRecord && c.assignedTo === session?.userId && ["pending", "further_info_required", "error_unavailable"].includes(c.status) && (
                 <ClearanceDialog clearance={c} requestRef={rr.ref} trigger={<Button size="xs">Record</Button>} />
               )}
@@ -376,7 +376,7 @@ export function CaseTimeline({ events }: { events: AuditEvent[] }) {
               <span className="relative z-10 mt-1.5 size-2.5 shrink-0 rounded-full border-2 border-card bg-primary" aria-hidden />
               <div className="min-w-0 flex-1">
                 <p className="text-sm">{e.summary}</p>
-                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[11px] text-muted-foreground">
+                <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
                   <span>{e.actorName}</span>
                   <DateText at={e.at} />
                   <span className="font-mono" title={`hash ${e.hash}\nprev ${e.prevHash}`}>

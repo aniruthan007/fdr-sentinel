@@ -5,17 +5,35 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Deposit Docket design tokens — "premium, quiet, credible" (CLAUDE.md §5).
- * Neutral canvas, white surfaces, one ink-blue primary (#1E3A8A family),
- * semantic status colours. Every token is redefined for dark mode.
+ * Deposit Docket design tokens (CLAUDE.md §5).
+ * Public-sector register: white surfaces, deep navy structure, saffron used only to mark the current
+ * step or action, and a pale green "security paper" reserved for the deposit instrument itself.
+ * Type is the Noto Sans family, the typeface the Government of India's DBIM asks for.
  */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
+  --font-sans: var(--font-noto-sans);
+  --font-mono: var(--font-noto-mono);
+  --font-heading: var(--font-noto-display), var(--font-noto-sans);
+  --font-display: var(--font-noto-display), var(--font-noto-sans);
+  --color-band: var(--band);
+  --color-band-foreground: var(--band-foreground);
+  --color-band-muted: var(--band-muted);
+  --color-band-line: var(--band-line);
+  --color-saffron: var(--saffron);
+  --color-saffron-ink: var(--saffron-ink);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
+  --color-paper-line: var(--paper-line);
+  --color-stamp: var(--stamp);
+  --color-reg-active: var(--reg-active);
+  --color-reg-expiring: var(--reg-expiring);
+  --color-reg-matured: var(--reg-matured);
+  --color-reg-pending: var(--reg-pending);
+  --color-reg-renewed: var(--reg-renewed);
+  --color-reg-released: var(--reg-released);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -70,129 +88,152 @@
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-xl: var(--radius);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  --shadow-soft: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+  /* Records are ruled, not floated: surfaces are separated by hairlines. */
+  --shadow-soft: 0 0 0 0 transparent;
+  --shadow-paper: 0 1px 1px rgb(4 18 43 / 0.18), 0 10px 24px -8px rgb(4 18 43 / 0.45);
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.25rem;
 
-  --canvas: oklch(0.982 0.003 264);
-  --background: oklch(0.982 0.003 264);
-  --foreground: oklch(0.21 0.02 265);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.21 0.02 265);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.21 0.02 265);
+  /* Constant in both themes */
+  --band: #0a2347;
+  --band-foreground: #f3f7fc;
+  --band-muted: #a9bbd3;
+  --band-line: rgb(255 255 255 / 0.14);
+  --saffron: #f0912b;
+  --paper: #e9f2ee;
+  --paper-ink: #13273c;
+  --paper-line: #3b8a7e;
+  --stamp: #3a2f9c;
 
-  /* Ink blue #1E3A8A */
-  --primary: oklch(0.379 0.146 265.5);
-  --primary-foreground: oklch(0.985 0.004 265);
-  --secondary: oklch(0.962 0.006 264);
-  --secondary-foreground: oklch(0.27 0.03 265);
-  --muted: oklch(0.962 0.006 264);
-  --muted-foreground: oklch(0.5 0.02 265);
-  --accent: oklch(0.955 0.012 265);
-  --accent-foreground: oklch(0.3 0.08 265);
-  --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.915 0.006 264);
-  --input: oklch(0.9 0.008 264);
-  --ring: oklch(0.55 0.14 265);
+  --canvas: #f4f7fb;
+  --background: #ffffff;
+  --foreground: #12233a;
+  --card: #ffffff;
+  --card-foreground: #12233a;
+  --popover: #ffffff;
+  --popover-foreground: #12233a;
 
-  --chart-1: oklch(0.379 0.146 265.5);
-  --chart-2: oklch(0.6 0.13 250);
-  --chart-3: oklch(0.72 0.12 200);
-  --chart-4: oklch(0.75 0.14 75);
-  --chart-5: oklch(0.6 0.17 25);
+  --primary: #134a94;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf0f7;
+  --secondary-foreground: #1c3556;
+  --muted: #eef3f8;
+  --muted-foreground: #52637a;
+  --accent: #e6eefa;
+  --accent-foreground: #123f7d;
+  --destructive: #b3261e;
+  --border: #d5dde8;
+  --input: #bcc8d8;
+  --ring: #2f6fc7;
+  --saffron-ink: #9a4e00;
 
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.3 0.02 265);
-  --sidebar-primary: oklch(0.379 0.146 265.5);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.955 0.012 265);
-  --sidebar-accent-foreground: oklch(0.3 0.1 265);
-  --sidebar-border: oklch(0.915 0.006 264);
-  --sidebar-ring: oklch(0.55 0.14 265);
+  --chart-1: #134a94;
+  --chart-2: #3f7fd0;
+  --chart-3: #3b8a7e;
+  --chart-4: #d08000;
+  --chart-5: #b3261e;
 
-  --status-neutral: oklch(0.45 0.02 265);
-  --status-neutral-bg: oklch(0.96 0.005 265);
-  --status-neutral-border: oklch(0.9 0.008 265);
-  --status-info: oklch(0.47 0.12 240);
-  --status-info-bg: oklch(0.96 0.025 240);
-  --status-info-border: oklch(0.88 0.05 240);
-  --status-primary: oklch(0.42 0.15 265);
-  --status-primary-bg: oklch(0.955 0.025 265);
-  --status-primary-border: oklch(0.87 0.06 265);
-  --status-success: oklch(0.46 0.11 155);
-  --status-success-bg: oklch(0.965 0.03 155);
-  --status-success-border: oklch(0.87 0.07 155);
-  --status-warning: oklch(0.5 0.12 65);
-  --status-warning-bg: oklch(0.97 0.04 85);
-  --status-warning-border: oklch(0.88 0.09 80);
-  --status-danger: oklch(0.5 0.18 27);
-  --status-danger-bg: oklch(0.965 0.025 25);
-  --status-danger-border: oklch(0.87 0.07 25);
+  /* Register states: the six the problem statement names (validated for CVD separation) */
+  --reg-active: #1f7a55;
+  --reg-expiring: #d08000;
+  --reg-matured: #b3261e;
+  --reg-pending: #2f62b5;
+  --reg-renewed: #62728a;
+  --reg-released: #a9b5c4;
+
+  --sidebar: #0a2347;
+  --sidebar-foreground: #cfdbea;
+  --sidebar-primary: #f0912b;
+  --sidebar-primary-foreground: #0a2347;
+  --sidebar-accent: rgb(255 255 255 / 0.1);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.14);
+  --sidebar-ring: #f0912b;
+
+  --status-neutral: #4c5c72;
+  --status-neutral-bg: #eef2f7;
+  --status-neutral-border: #d3dce7;
+  --status-info: #0f5c85;
+  --status-info-bg: #e6f2f9;
+  --status-info-border: #b8d8ea;
+  --status-primary: #1c4b93;
+  --status-primary-bg: #e8effa;
+  --status-primary-border: #bed0ee;
+  --status-success: #17633f;
+  --status-success-bg: #e6f4ec;
+  --status-success-border: #b4dcc5;
+  --status-warning: #8a4b00;
+  --status-warning-bg: #fdf1dd;
+  --status-warning-border: #f0d09b;
+  --status-danger: #a3211a;
+  --status-danger-bg: #fcebe9;
+  --status-danger-border: #f1c1bc;
 }
 
 .dark {
-  --canvas: oklch(0.16 0.012 265);
-  --background: oklch(0.16 0.012 265);
-  --foreground: oklch(0.95 0.005 265);
-  --card: oklch(0.2 0.014 265);
-  --card-foreground: oklch(0.95 0.005 265);
-  --popover: oklch(0.21 0.014 265);
-  --popover-foreground: oklch(0.95 0.005 265);
+  --band: #071a36;
+  --canvas: #0b1526;
+  --background: #0b1526;
+  --foreground: #e8eef6;
+  --card: #101d33;
+  --card-foreground: #e8eef6;
+  --popover: #13223b;
+  --popover-foreground: #e8eef6;
 
-  --primary: oklch(0.7 0.13 266);
-  --primary-foreground: oklch(0.17 0.03 265);
-  --secondary: oklch(0.25 0.015 265);
-  --secondary-foreground: oklch(0.92 0.005 265);
-  --muted: oklch(0.25 0.015 265);
-  --muted-foreground: oklch(0.7 0.015 265);
-  --accent: oklch(0.27 0.03 265);
-  --accent-foreground: oklch(0.92 0.02 265);
-  --destructive: oklch(0.68 0.18 25);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.6 0.12 266);
+  --primary: #86b2f2;
+  --primary-foreground: #08172e;
+  --secondary: #1a2b47;
+  --secondary-foreground: #dfe8f4;
+  --muted: #17263f;
+  --muted-foreground: #a3b4ca;
+  --accent: #1a3157;
+  --accent-foreground: #d6e5fb;
+  --destructive: #ee837a;
+  --border: rgb(190 212 245 / 0.16);
+  --input: rgb(190 212 245 / 0.26);
+  --ring: #86b2f2;
+  --saffron-ink: #f5ab5c;
 
-  --chart-1: oklch(0.7 0.13 266);
-  --chart-2: oklch(0.7 0.11 230);
-  --chart-3: oklch(0.75 0.1 190);
-  --chart-4: oklch(0.8 0.13 80);
-  --chart-5: oklch(0.7 0.15 25);
+  --chart-1: #86b2f2;
+  --chart-2: #5b8ade;
+  --chart-3: #5db3a5;
+  --chart-4: #c8921d;
+  --chart-5: #c9433c;
 
-  --sidebar: oklch(0.18 0.013 265);
-  --sidebar-foreground: oklch(0.85 0.01 265);
-  --sidebar-primary: oklch(0.7 0.13 266);
-  --sidebar-primary-foreground: oklch(0.17 0.03 265);
-  --sidebar-accent: oklch(0.26 0.025 265);
-  --sidebar-accent-foreground: oklch(0.95 0.01 265);
-  --sidebar-border: oklch(1 0 0 / 8%);
-  --sidebar-ring: oklch(0.6 0.12 266);
+  --reg-active: #2f9a6e;
+  --reg-expiring: #c8921d;
+  --reg-matured: #c9433c;
+  --reg-pending: #5b8ade;
+  --reg-renewed: #8394ab;
+  --reg-released: #4d5e77;
 
-  --status-neutral: oklch(0.78 0.01 265);
-  --status-neutral-bg: oklch(1 0 0 / 5%);
-  --status-neutral-border: oklch(1 0 0 / 12%);
-  --status-info: oklch(0.78 0.1 235);
-  --status-info-bg: oklch(0.55 0.12 240 / 14%);
-  --status-info-border: oklch(0.65 0.12 240 / 35%);
-  --status-primary: oklch(0.78 0.11 266);
-  --status-primary-bg: oklch(0.55 0.15 266 / 16%);
-  --status-primary-border: oklch(0.65 0.13 266 / 38%);
-  --status-success: oklch(0.78 0.13 155);
-  --status-success-bg: oklch(0.55 0.12 155 / 14%);
-  --status-success-border: oklch(0.65 0.12 155 / 35%);
-  --status-warning: oklch(0.82 0.13 80);
-  --status-warning-bg: oklch(0.6 0.12 75 / 14%);
-  --status-warning-border: oklch(0.7 0.12 75 / 35%);
-  --status-danger: oklch(0.75 0.15 25);
-  --status-danger-bg: oklch(0.55 0.17 25 / 16%);
-  --status-danger-border: oklch(0.65 0.16 25 / 38%);
+  --sidebar: #071a36;
+
+  --status-neutral: #b6c3d4;
+  --status-neutral-bg: rgb(190 212 245 / 0.08);
+  --status-neutral-border: rgb(190 212 245 / 0.2);
+  --status-info: #8fcdec;
+  --status-info-bg: rgb(60 150 200 / 0.16);
+  --status-info-border: rgb(80 170 220 / 0.36);
+  --status-primary: #a5c5f7;
+  --status-primary-bg: rgb(80 130 220 / 0.18);
+  --status-primary-border: rgb(110 155 235 / 0.4);
+  --status-success: #86d6ac;
+  --status-success-bg: rgb(50 150 100 / 0.17);
+  --status-success-border: rgb(70 170 120 / 0.38);
+  --status-warning: #f2bd6d;
+  --status-warning-bg: rgb(200 130 20 / 0.17);
+  --status-warning-border: rgb(215 150 50 / 0.38);
+  --status-danger: #f5a59e;
+  --status-danger-bg: rgb(205 70 60 / 0.18);
+  --status-danger-border: rgb(220 95 85 / 0.42);
 }
 
 @layer base {
@@ -205,10 +246,12 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-feature-settings: "cv11", "ss01";
   }
   h1, h2, h3 {
-    letter-spacing: -0.015em;
+    font-family: var(--font-noto-display), var(--font-noto-sans), sans-serif;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--saffron) 35%, transparent);
   }
 }
 
@@ -216,6 +259,40 @@
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Noto Sans Display, semi-condensed: official-notice lettering for page titles only. */
+@layer components {
+  .display {
+    font-family: var(--font-noto-display), var(--font-noto-sans), sans-serif;
+    font-stretch: 87%;
+    font-weight: 800;
+    letter-spacing: -0.018em;
+    line-height: 1.06;
+  }
+  /* Devanagari needs room above the headline stroke and below for matras. */
+  :lang(hi) .display {
+    font-stretch: 100%;
+    letter-spacing: 0;
+    line-height: 1.28;
+  }
+}
+
+/* Guilloche: the engraved linework of a bank instrument. Drawn once, then very slow rotation. */
+@keyframes guilloche-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes guilloche-turn {
+  to { transform: rotate(360deg); }
+}
+.guilloche-draw path {
+  stroke-dasharray: 1;
+  animation: guilloche-draw 2.4s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.guilloche-turn {
+  animation: guilloche-turn 240s linear infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

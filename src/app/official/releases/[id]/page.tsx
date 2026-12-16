@@ -113,7 +113,7 @@ export default function ReleaseReviewPage() {
                     </div>
                     <div className="flex items-center gap-3">
                       <MoneyText paise={i.amountPaise} className="text-sm" />
-                      <StatusBadge status={instrumentDisplayStatus(i, today)} className="h-5 text-[11px]" />
+                      <StatusBadge status={instrumentDisplayStatus(i, today)} className="h-5 text-xs" />
                     </div>
                   </li>
                 ))}

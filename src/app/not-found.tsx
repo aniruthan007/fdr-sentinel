@@ -8,11 +8,11 @@ export default function NotFound() {
     <div className="flex h-full items-center justify-center overflow-y-auto px-4">
       <div className="w-full max-w-sm space-y-5 py-16 text-center">
         <Brand className="justify-center" />
-        <div className="mx-auto flex size-10 items-center justify-center rounded-lg border bg-card text-muted-foreground shadow-soft">
+        <div className="mx-auto flex size-10 items-center justify-center rounded-lg border bg-card text-muted-foreground">
           <Compass className="size-5" aria-hidden />
         </div>
         <div className="space-y-1.5">
-          <h1 className="text-xl font-semibold tracking-tight">Page not found</h1>
+          <h1 className="text-xl font-bold">Page not found</h1>
           <p className="text-sm text-muted-foreground">That address isn&apos;t part of the demo.</p>
         </div>
         <div className="flex justify-center gap-2">

@@ -97,7 +97,7 @@ export default function InstrumentPage() {
         badges={
           <>
             <StatusBadge status={status} label={acceptanceBadgeLabel(d, mine, today)} />
-            {c && <span className="text-xs text-muted-foreground">Case {c.ref} · <StatusBadge status={c.status} className="h-5 text-[11px]" /></span>}
+            {c && <span className="text-xs text-muted-foreground">Case {c.ref} · <StatusBadge status={c.status} className="h-5 text-xs" /></span>}
           </>
         }
         actions={
@@ -139,7 +139,7 @@ export default function InstrumentPage() {
                 <Meta label="Replacement effective"><span className="font-medium"><DateText date={replacedBy.effectiveFrom} /></span></Meta>
               </>
             )}
-            <Meta label="Renewal">{renewing ? <Link className="font-mono text-[13px] text-primary hover:underline" href={`/institution/deposits/${renewing.id}`}>{renewing.instrumentNo}</Link> : "—"}</Meta>
+            <Meta label="Renewal">{renewing ? <Link className="font-mono text-[0.8125rem] text-primary hover:underline" href={`/institution/deposits/${renewing.id}`}>{renewing.instrumentNo}</Link> : "—"}</Meta>
           </>
         }
       />
@@ -178,7 +178,7 @@ export default function InstrumentPage() {
           <EvidenceViewer data={d} documents={documents} instruments={[mine]} institutionId={mine.institutionId} activeField={activeField} onActiveFieldChange={setActiveField} />
         </div>
         <div className="min-w-0 space-y-6 lg:col-span-5">
-          <Panel title="Review" icon={Flag} aside={c && <StatusBadge status={c.status} className="h-5 text-[11px]" />}>
+          <Panel title="Review" icon={Flag} aside={c && <StatusBadge status={c.status} className="h-5 text-xs" />}>
             {openFindings.length === 0 ? (
               <p className="px-4 py-4 text-sm text-muted-foreground">
                 {c ? (findings.length ? "All findings on this instrument are resolved." : "No findings raised.") : "No review case for this instrument."}
@@ -189,14 +189,14 @@ export default function InstrumentPage() {
                   <li key={f.id} className="space-y-1 px-4 py-3">
                     <p className="flex items-center gap-1.5 text-xs font-medium text-status-warning">
                       <AlertTriangle className="size-3.5" aria-hidden /> Flagged for review
-                      <StatusBadge status={f.status} className="ml-auto h-5 text-[11px]" />
+                      <StatusBadge status={f.status} className="ml-auto h-5 text-xs" />
                     </p>
                     <p className="text-sm">{f.description}</p>
                   </li>
                 ))}
               </ul>
             )}
-            <p className="border-t px-4 py-2 text-[11px] text-muted-foreground">Findings are review items raised by an officer. They are not allegations.</p>
+            <p className="border-t px-4 py-2 text-xs text-muted-foreground">Findings are review items raised by an officer. They are not allegations.</p>
           </Panel>
           {c && <DecisionPanel caseItem={c} suggestedRef="" basis="" />}
           <CaseTimeline events={events} />

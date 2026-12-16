@@ -2,10 +2,11 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CalendarClock, CalendarX2 } from "lucide-react";
+import { CalendarX2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { addDays, daysBetween, formatDate } from "@/lib/dates";
 import { formatINRCompact } from "@/lib/money";
+import { StatCard, StatGrid } from "@/components/stat-card";
 import { DataTable } from "@/components/data-table";
 import { instrumentColumns } from "@/components/tables/columns";
 import type { DemoData } from "@/data/seed";
@@ -64,37 +65,31 @@ export function MaturityRadar({ data, today }: { data: DemoData; today: ISODate 
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-3 sm:grid-cols-4">
-        <div className={cn("rounded-lg border p-4 shadow-soft", overdue.length ? "border-status-danger-border bg-status-danger-bg" : "bg-card")}>
-          <p className="flex items-center gap-1.5 text-xs font-medium text-status-danger">
-            <CalendarX2 className="size-3.5" aria-hidden /> Matured, no recorded successor
-          </p>
-          <p className="mt-1 text-2xl font-semibold tabular">{overdue.length}</p>
-          <p className="text-xs text-muted-foreground">{overdue.length ? `${formatINRCompact(overdue.reduce((s, i) => s + i.amountPaise, 0))} · review required` : "None"}</p>
-        </div>
-        {bands.map((b, i) => (
-          <div key={b.label} className="rounded-lg border bg-card p-4 shadow-soft">
-            <p className={cn("flex items-center gap-1.5 text-xs font-medium", i === 0 ? "text-status-warning" : "text-muted-foreground")}>
-              <CalendarClock className="size-3.5" aria-hidden /> {b.label}
-            </p>
-            <p className="mt-1 text-2xl font-semibold tabular">{b.count}</p>
-            <p className="text-xs text-muted-foreground">{formatINRCompact(b.paise)}</p>
-          </div>
+      <StatGrid>
+        <StatCard
+          label="Matured, no successor"
+          value={overdue.length}
+          hint={overdue.length ? `${formatINRCompact(overdue.reduce((s, i) => s + i.amountPaise, 0))}, review required` : "None"}
+          icon={CalendarX2}
+          tone={overdue.length ? "danger" : "default"}
+        />
+        {bands.map((b) => (
+          <StatCard key={b.label} label={b.label} value={b.count} hint={formatINRCompact(b.paise)} />
         ))}
-      </div>
+      </StatGrid>
 
-      <section className="rounded-xl border bg-card p-4 shadow-soft sm:p-5" aria-label="Maturity calendar">
+      <section aria-label="Maturity calendar">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold">Next 90 days</h2>
-          <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
-            <span className="flex items-center gap-1"><span className="size-2.5 rounded-[3px] bg-status-warning" /> ≤ 30 days</span>
-            <span className="flex items-center gap-1"><span className="size-2.5 rounded-[3px] bg-primary" /> 31–90 days</span>
-            <span className="flex items-center gap-1"><span className="size-2.5 rounded-[3px] border-2 border-foreground/70" /> Today</span>
+          <h2 className="text-base font-bold">Next 90 days</h2>
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1"><span className="size-2.5 bg-reg-expiring" /> ≤ 30 days</span>
+            <span className="flex items-center gap-1"><span className="size-2.5 bg-reg-active" /> 31–90 days</span>
+            <span className="flex items-center gap-1"><span className="size-2.5 border-2 border-foreground/70" /> Today</span>
           </div>
         </div>
 
         <div className="overflow-x-auto pb-1">
-          <div className="inline-grid gap-1" style={{ gridTemplateColumns: `2rem repeat(${weeks}, minmax(1.75rem, 2.5rem))` }}>
+          <div className="grid min-w-[32rem] gap-1" style={{ gridTemplateColumns: `2.25rem repeat(${weeks}, minmax(1.75rem, 1fr))` }}>
             {/* Month labels */}
             <span />
             {Array.from({ length: weeks }, (_, w) => {
@@ -102,14 +97,14 @@ export function MaturityRadar({ data, today }: { data: DemoData; today: ISODate 
               const prev = w === 0 ? null : addDays(start, (w - 1) * 7);
               const label = !prev || prev.slice(5, 7) !== day.slice(5, 7) ? MONTHS[Number(day.slice(5, 7)) - 1] : "";
               return (
-                <span key={w} className="text-[10px] text-muted-foreground">
+                <span key={w} className="text-xs text-muted-foreground">
                   {label}
                 </span>
               );
             })}
             {WEEKDAYS.map((wd, row) => (
               <div key={row} className="contents">
-                <span className="flex items-center text-[10px] text-muted-foreground">{wd}</span>
+                <span className="flex items-center text-xs text-muted-foreground">{wd}</span>
                 {Array.from({ length: weeks }, (_, w) => {
                   const day = addDays(start, w * 7 + row);
                   const n = daysBetween(today, day);
@@ -128,13 +123,13 @@ export function MaturityRadar({ data, today }: { data: DemoData; today: ISODate 
                       aria-label={`${formatDate(day)}: ${count} maturing`}
                       title={inWindow ? `${formatDate(day)} · ${count} maturing` : undefined}
                       className={cn(
-                        "relative aspect-square min-h-7 rounded-[4px] text-[10px] font-medium tabular transition-transform outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        "relative h-9 rounded-sm text-sm font-bold tabular outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         !inWindow && "invisible",
                         count === 0 && "bg-muted text-transparent hover:bg-muted-foreground/20",
-                        count > 0 && n <= 30 && (count > 1 ? "bg-status-warning text-white" : "bg-status-warning/60 text-foreground"),
-                        count > 0 && n > 30 && (count > 1 ? "bg-primary text-primary-foreground" : "bg-primary/45 text-foreground"),
+                        count > 0 && n <= 30 && "bg-reg-expiring text-[#12233a]",
+                        count > 0 && n > 30 && "bg-reg-active text-white dark:text-[#08172e]",
                         isToday && "ring-2 ring-foreground/70 ring-offset-1 ring-offset-card",
-                        isSel && "scale-110 shadow-md ring-2 ring-primary ring-offset-1 ring-offset-card",
+                        isSel && "ring-2 ring-primary ring-offset-1 ring-offset-card",
                       )}
                     >
                       {count > 0 ? count : ""}
@@ -148,7 +143,7 @@ export function MaturityRadar({ data, today }: { data: DemoData; today: ISODate 
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold">
+        <h2 className="text-base font-bold">
           Maturing on {formatDate(active)}
           <span className="ml-2 font-normal text-muted-foreground">
             {daysBetween(today, active) === 0 ? "today" : `in ${daysBetween(today, active)} days`} · {dayList.length} instrument{dayList.length === 1 ? "" : "s"}

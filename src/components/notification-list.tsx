@@ -25,7 +25,7 @@ export function NotificationList({ items }: { items: AppNotification[] }) {
     return <EmptyState icon={BellOff} title="You're all caught up" description="New reminders and decisions will appear here." />;
   }
   return (
-    <ul className="divide-y overflow-hidden rounded-lg border bg-card shadow-soft">
+    <ul className="divide-y overflow-hidden rounded-lg border bg-card">
       {[...items]
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
         .map((n) => {

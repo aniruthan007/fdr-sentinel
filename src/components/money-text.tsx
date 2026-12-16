@@ -9,12 +9,12 @@ interface MoneyTextProps {
   className?: string;
 }
 
-/** Rupee amount in Geist Mono with Indian digit grouping and tabular figures. */
+/** Rupee amount with Indian digit grouping and tabular figures. Mono is kept for identifiers and hashes. */
 export function MoneyText({ paise, compact, className }: MoneyTextProps) {
   const exact = formatINR(paise);
   return (
     <span
-      className={cn("font-mono tabular whitespace-nowrap", className)}
+      className={cn("tabular whitespace-nowrap", className)}
       title={compact ? exact : undefined}
       data-paise={paise}
     >

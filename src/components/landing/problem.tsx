@@ -1,45 +1,45 @@
-import { CalendarX2, FolderOpen, History, MailQuestion } from "lucide-react";
+"use client";
+
+import { CoverGapChart } from "@/components/instrument/cover-gap-chart";
+import { useT } from "@/lib/display-prefs";
 import { LandingSection, Reveal } from "./primitives";
 
-const PAINS = [
-  {
-    icon: FolderOpen,
-    title: "Evidence is scattered",
-    body: "Receipts, affidavits and approval letters arrive as attachments and paper. Checking an amount means finding the right PDF first.",
-  },
-  {
-    icon: CalendarX2,
-    title: "Maturities slip past",
-    body: "An FDR can mature without a recorded successor, and nobody notices until someone happens to look. That needs review, not guesswork.",
-  },
-  {
-    icon: History,
-    title: "History breaks at every renewal",
-    body: "A replacement FDR can overwrite the old record instead of linking to it — and a lower amount or a late deposit date is easy to miss. The original's confirmation can be mistaken for the new one's.",
-  },
-  {
-    icon: MailQuestion,
-    title: "Clearances are chased by hand",
-    body: "A release waits on several departments. Their status lives in email threads, so nobody can say what is still pending.",
-  },
-];
-
 export function Problem() {
+  const t = useT();
   return (
     <LandingSection
       id="problem"
-      eyebrow="The problem"
-      title="Crores in security deposits, tracked in inboxes and spreadsheets."
-      lede="Technical institutions lodge FDRs as security deposits. Keeping each one verified, current and accounted for is slow, manual and easy to get wrong."
+      title={t("The risk is in the replacement.", "जोखिम प्रतिस्थापन में है।")}
+      lede={t(
+        "An FDR matures, but the obligation it secures continues. Each time a new FDR takes its place, the amount can drop and days can go uncovered.",
+        "एफडीआर परिपक्व हो जाती है, पर जिस दायित्व की वह प्रतिभूति है वह जारी रहता है। हर बार नई एफडीआर आने पर राशि घट सकती है और कुछ दिन बिना प्रतिभूति के रह सकते हैं।",
+      )}
     >
-      <div className="grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2">
-        {PAINS.map((p, i) => (
-          <Reveal key={p.title} delay={i * 0.04} className="bg-card p-6">
-            <p.icon className="mb-4 size-5 text-muted-foreground" aria-hidden />
-            <h3 className="font-semibold tracking-tight">{p.title}</h3>
-            <p className="mt-1.5 text-sm text-pretty text-muted-foreground">{p.body}</p>
-          </Reveal>
-        ))}
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-16">
+        <Reveal>
+          <CoverGapChart />
+        </Reveal>
+        <div className="lg:border-l lg:pl-10">
+          <h3 className="text-lg font-bold">{t("Why it goes unnoticed", "यह नज़र से क्यों छूटता है")}</h3>
+          <p className="mt-2 text-muted-foreground">
+            {t(
+              "When deposit records are handled apart from the process that depends on them:",
+              "जब जमा के अभिलेख उस प्रक्रिया से अलग रखे जाते हैं जो उन पर निर्भर है:",
+            )}
+          </p>
+          <ul className="mt-5 divide-y border-y">
+            {[
+              t("An officer has to find and open each receipt to check an amount.", "राशि जाँचने के लिए अधिकारी को हर रसीद खोजकर खोलनी पड़ती है।"),
+              t("A maturity date can pass before anyone acts on it.", "कार्रवाई से पहले ही परिपक्वता तिथि निकल सकती है।"),
+              t("A new FDR can overwrite the old one, and the history is lost.", "नई एफडीआर पुरानी को मिटा सकती है और इतिहास खो जाता है।"),
+              t("It is hard to say which cell a release is waiting for.", "यह बताना कठिन है कि वापसी किस प्रकोष्ठ पर रुकी है।"),
+            ].map((x) => (
+              <li key={x} className="py-3 text-pretty">
+                {x}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </LandingSection>
   );

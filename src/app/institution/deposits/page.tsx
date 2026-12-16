@@ -42,7 +42,7 @@ export default function DepositRegisterPage() {
       }
     >
       <Section title="Obligations">
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid pr-px pb-px md:grid-cols-3">
           {obligations.map((o) => (
             <ObligationCover key={o.id} data={d} obligation={o} />
           ))}

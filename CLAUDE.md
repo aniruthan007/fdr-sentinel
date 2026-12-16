@@ -34,15 +34,15 @@ The Vercel URL goes into our SIH PPT. A judge opens it cold. In 10 seconds they 
 
 ## 4. Stack
 
-Next.js 15 · TypeScript strict · pnpm · Tailwind v4 · shadcn/ui · lucide-react · motion (Framer Motion) · Zustand · TanStack Table · Recharts (only for real questions) · cmdk · Geist Sans + Geist Mono. Deploy: Vercel.
+Next.js 15 · TypeScript strict · pnpm · Tailwind v4 · shadcn/ui · lucide-react · motion (Framer Motion) · Zustand · TanStack Table · Recharts (only for real questions) · cmdk · Noto Sans, Noto Sans Display, Noto Sans Devanagari, Noto Sans Mono. Deploy: Vercel.
 
 ## 5. Design — "premium, quiet, credible"
 
 Wow comes from craft and working depth. Reference feel: Linear, Stripe Dashboard, Vercel, Mercury.
 
-**Do:** neutral canvas, white surfaces, one primary (deep ink-blue, `#1E3A8A` family), semantic status colours, full dark mode. Geist Sans for UI, Geist Mono for IDs/amounts/hashes, tabular numbers. 8px grid, 1px hairline borders, soft single shadows, radius 8–10px. Motion with meaning (150–250ms ease-out, respects reduced motion). Status badges always carry text. Provenance on hover (document, page, clause, who, when). Skeletons, empty states. Works at 375px.
+**Do:** look like a financial register, not a SaaS template. Tokens live in `src/app/globals.css`. White page, navy band (`bg-band`) for the sidebar, utility strip and hero panel; one blue primary; saffron only for the current step or a count that needs action. Six register-state colours (`bg-reg-*`: active, expiring, matured, pending, renewed, released), always with a text label. Noto Sans for UI, Noto Sans Display (`.display`) for headings, Noto Sans Mono only for IDs and hashes; money uses tabular sans figures. Ruled tables and joined cells (`StatGrid`, `RegisterBar`) instead of floating cards; 4px radius. FDR replicas sit on security paper (`SecurityPaper`, guilloche). Light theme by default, full dark mode. Public pages have Hindi and text-size controls; portals are English only. Motion with meaning, respects reduced motion. Status badges always carry text. Works at 375px.
 
-**Don't:** decorative gradients, glassmorphism, glow, blobs, emoji icons, fake charts, stock AI imagery, empty oversized hero.
+**Don't:** uppercase eyebrow labels, pill badges, coloured left-stripe cards, blurred overlays, decorative gradients, glassmorphism, glow, blobs, emoji icons, fake charts, stock AI imagery, empty oversized hero.
 
 **Signature moments (build these well):**
 1. **Lifecycle hero** on `/`: an FDR card animates through Submitted → Extracted → Mismatch flagged → Corrected → Verified → Near maturity → Renewed → Release requested → Clearances → Decision, each step stamping a hashed event into an audit chain beside it. Loops.

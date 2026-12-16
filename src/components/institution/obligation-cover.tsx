@@ -23,17 +23,17 @@ export function ObligationCover({ data, obligation }: { data: DemoData; obligati
   const discharged = obligation.status === "discharged";
 
   return (
-    <div className="rounded-lg border bg-card p-4 shadow-soft">
+    <div className="-mr-px -mb-px border bg-card p-4">
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="font-medium">{OBLIGATION_KIND_LABELS[obligation.kind]}</p>
           <p className="text-xs text-muted-foreground">AY {obligation.academicYear}</p>
         </div>
-        <StatusBadge status={obligation.status} className="h-5 text-[11px]" />
+        <StatusBadge status={obligation.status} className="h-5 text-xs" />
       </div>
-      <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-muted" role="img" aria-label={`${pct}% covered by instruments in force today`}>
-        <span className={cn("h-full", discharged ? "bg-muted-foreground/40" : "bg-status-success")} style={{ width: `${discharged ? 100 : pct}%` }} />
-        <span className="h-full bg-primary/35" style={{ width: `${discharged ? 0 : pendingPct}%` }} />
+      <div className="mt-3 flex h-3 gap-0.5 overflow-hidden bg-muted" role="img" aria-label={`${pct}% covered by instruments in force today`}>
+        <span className={cn("h-full", discharged ? "bg-reg-released" : "bg-reg-active")} style={{ width: `${discharged ? 100 : pct}%` }} />
+        <span className="h-full bg-reg-pending" style={{ width: `${discharged ? 0 : pendingPct}%` }} />
       </div>
       <p className="mt-2 flex flex-wrap justify-between gap-x-3 text-xs text-muted-foreground">
         <span>

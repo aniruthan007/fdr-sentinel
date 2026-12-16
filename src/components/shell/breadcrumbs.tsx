@@ -55,7 +55,7 @@ export function Breadcrumbs() {
             </BreadcrumbItem>
             <BreadcrumbSeparator className="hidden md:inline-flex" />
             <BreadcrumbItem className="min-w-0">
-              <BreadcrumbPage className="truncate font-mono text-[13px]">{detailLabel}</BreadcrumbPage>
+              <BreadcrumbPage className="truncate font-mono text-[0.8125rem]">{detailLabel}</BreadcrumbPage>
             </BreadcrumbItem>
           </>
         ) : (

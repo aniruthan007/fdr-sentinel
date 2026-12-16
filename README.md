@@ -3,7 +3,7 @@
 **Security Deposit & FDR Management Portal**
 *Every replacement linked. Every decision backed by current evidence.*
 
-Smart India Hackathon 2026 · Team **MAVERICKS** · Team ID **SIH1277**
+Smart India Hackathon 2026 · Problem statement **SIH26265** (AICTE) · Team **MAVERICKS** · Team ID **SIH1277**
 
 > **PROTOTYPE · SYNTHETIC DATA · NOT CONNECTED TO AICTE OR ANY BANK.**
 > Every institution, bank, person and FDR number here is fictional. This is a proposal, not an official
@@ -25,7 +25,7 @@ name `fdr-sentinel` is kept for continuity.
 
 ## Judge scenario: replacement impact (about 4 minutes)
 
-Open `/enter` and press **Start judge scenario**, then follow the on-page **Demo guide**. The scenario uses
+Open `/enter` and press **Start judge scenario**, then follow the on-page **Judge walkthrough**. The scenario uses
 synthetic records with explicitly defined requirements:
 
 | | |

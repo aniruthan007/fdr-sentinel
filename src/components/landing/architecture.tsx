@@ -1,4 +1,7 @@
+"use client";
+
 import { cn } from "@/lib/utils";
+import { useT } from "@/lib/display-prefs";
 import { LandingSection, Reveal } from "./primitives";
 
 type Variant = "client" | "core" | "data" | "mock";
@@ -25,7 +28,7 @@ interface Layout {
 }
 
 const BOX_CLASS: Record<Variant, string> = {
-  client: "fill-accent stroke-primary/40",
+  client: "fill-band stroke-band",
   core: "fill-card stroke-border",
   data: "fill-muted stroke-border",
   mock: "fill-card stroke-muted-foreground/50",
@@ -108,7 +111,7 @@ function Diagram({ layout, className, title }: { layout: Layout; className?: str
 
       {layout.groups?.map((g) => (
         <g key={g.label}>
-          <rect x={g.x} y={g.y} width={g.w} height={g.h} rx={12} className="fill-muted/50 stroke-border" strokeWidth={1} />
+          <rect x={g.x} y={g.y} width={g.w} height={g.h} rx={0} className="fill-muted/50 stroke-border" strokeWidth={1} />
           <text x={g.x + 12} y={g.y + 18} className="fill-muted-foreground text-[11px] font-medium">
             {g.label}
           </text>
@@ -138,12 +141,12 @@ function Diagram({ layout, className, title }: { layout: Layout; className?: str
               y={b.y}
               width={b.w}
               height={b.h}
-              rx={10}
+              rx={2}
               strokeWidth={1}
               strokeDasharray={v === "mock" ? "4 3" : undefined}
               className={BOX_CLASS[v]}
             />
-            <text x={cx} y={b.sub ? cy - 3 : cy + 5} textAnchor="middle" className="fill-foreground text-[13px] font-semibold">
+            <text x={cx} y={b.sub ? cy - 3 : cy + 5} textAnchor="middle" className={cn("text-[13.5px] font-semibold", v === "client" ? "fill-band-foreground" : "fill-foreground")}>
               {b.title}
             </text>
             {b.sub && (
@@ -151,7 +154,7 @@ function Diagram({ layout, className, title }: { layout: Layout; className?: str
                 x={cx}
                 y={cy + 14}
                 textAnchor="middle"
-                className={cn("text-[10.5px]", v === "mock" ? "fill-status-warning font-mono" : "fill-muted-foreground")}
+                className={cn("text-[11px]", v === "mock" ? "fill-status-warning font-semibold" : v === "client" ? "fill-band-muted" : "fill-muted-foreground")}
               >
                 {b.sub}
               </text>
@@ -169,37 +172,39 @@ function Diagram({ layout, className, title }: { layout: Layout; className?: str
   );
 }
 
-const DEMO_LAYER = [
-  ["Authorisation", "The same can(role, action) check gates every command"],
-  ["Workflow", "The same explicit state machines reject illegal transitions"],
-  ["Audit", "The same SHA-256 chain, computed with Web Crypto"],
-  ["Data", "Typed seed data in browser storage instead of PostgreSQL"],
+const DEMO_LAYER: [string, string, string, string][] = [
+  ["Authorisation", "One can(role, action) check gates every command", "प्राधिकरण", "हर कमांड से पहले एक ही can(role, action) जाँच"],
+  ["Workflow", "Explicit state machines reject illegal transitions", "कार्यप्रवाह", "स्पष्ट अवस्था-क्रम अवैध बदलाव अस्वीकार करता है"],
+  ["Audit", "A SHA-256 chain computed with Web Crypto", "ऑडिट", "वेब क्रिप्टो से गणित SHA-256 शृंखला"],
+  ["Data", "Typed seed data in browser storage, not yet PostgreSQL", "डेटा", "ब्राउज़र में रखा डेमो डेटा, अभी PostgreSQL नहीं"],
 ];
 
 export function Architecture() {
+  const t = useT();
   const title =
     "Production architecture: Institution and Official portals call one API, which fronts the policy engine, document service, workflow and audit services, backed by PostgreSQL and object storage, with mock adapters for bank, PGRC and SMS.";
   return (
     <LandingSection
       id="architecture"
-      eyebrow="Architecture · production target"
-      title="Two portals, one API, one source of truth."
-      lede="Permissions are enforced on the server and in the database, not by hiding buttons. External systems sit behind typed adapters; in this prototype every one is a labelled mock."
+      title={t("What runs today, and what production adds.", "आज क्या चलता है, और उत्पादन में क्या जुड़ेगा।")}
+      lede={t(
+        "The demo enforces the workflow and permission rules in the browser. The production design moves the same rules to the server and the database. Every outside system sits behind an adapter, and here each one is a labelled mock.",
+        "डेमो कार्यप्रवाह और अनुमति के नियम ब्राउज़र में लागू करता है। उत्पादन रूपरेखा में यही नियम सर्वर और डेटाबेस पर लागू होंगे। हर बाहरी प्रणाली एडाप्टर के पीछे है, और यहाँ प्रत्येक कृत्रिम व चिह्नित है।",
+      )}
     >
-      <Reveal className="rounded-xl border bg-card p-3 shadow-soft sm:p-6">
+      <h3 className="mb-3 text-lg font-bold">{t("In this demo", "इस डेमो में")}</h3>
+      <dl className="mb-12 grid border-t-2 border-band sm:grid-cols-2 lg:grid-cols-4 dark:border-border">
+        {DEMO_LAYER.map(([k, v, kh, vh]) => (
+          <div key={k} className="border-b py-4 pr-6">
+            <dt className="font-semibold">{t(k, kh)}</dt>
+            <dd className="mt-1 text-sm text-pretty text-muted-foreground">{t(v, vh)}</dd>
+          </div>
+        ))}
+      </dl>
+      <h3 className="mb-5 text-lg font-bold">{t("Production design", "उत्पादन रूपरेखा")}</h3>
+      <Reveal>
         <Diagram layout={DESKTOP} title={title} className="hidden md:block" />
-        <Diagram layout={MOBILE} title={title} className="md:hidden" />
-      </Reveal>
-      <Reveal delay={0.05} className="mt-4 rounded-xl border bg-card p-5 shadow-soft">
-        <p className="mb-3 text-sm font-semibold">What this demo runs today, in your browser</p>
-        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {DEMO_LAYER.map(([k, v]) => (
-            <div key={k}>
-              <dt className="text-xs font-medium text-muted-foreground">{k}</dt>
-              <dd className="mt-0.5 text-sm">{v}</dd>
-            </div>
-          ))}
-        </dl>
+        <Diagram layout={MOBILE} title={title} className="mx-auto max-w-md md:hidden" />
       </Reveal>
     </LandingSection>
   );

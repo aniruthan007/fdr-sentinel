@@ -56,7 +56,7 @@ export function PortalShell({ portal, children }: { portal: Portal; children: Re
                 <Menu />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-64 bg-sidebar p-0">
+            <SheetContent side="left" className="w-64 border-sidebar-border bg-sidebar p-0 [&>button]:text-white">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <AppSidebar portal={portal} onNavigate={() => setMenuOpen(false)} />
             </SheetContent>
@@ -72,7 +72,7 @@ export function PortalShell({ portal, children }: { portal: Portal; children: Re
           </div>
         </header>
 
-        <main id="main" tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto outline-none">
+        <main id="main" tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto bg-background outline-none">
           <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
           {permitted ? (
             children

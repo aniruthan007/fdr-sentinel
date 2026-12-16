@@ -31,8 +31,9 @@ export function RoleSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="max-w-[12rem] gap-1.5">
-          <span className="truncate">{ROLE_LABELS[session.role]}</span>
+        <Button variant="outline" size="sm" className="max-w-[16rem] gap-1.5">
+          <span className="hidden text-muted-foreground xl:inline">Viewing as</span>
+          <span className="truncate font-semibold">{ROLE_LABELS[session.role]}</span>
           <ChevronsUpDown className="size-3.5 opacity-60" />
         </Button>
       </DropdownMenuTrigger>

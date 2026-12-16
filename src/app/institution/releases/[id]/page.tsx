@@ -70,7 +70,7 @@ export default function InstitutionReleaseTimelinePage() {
           <>
             <Meta label="Amount"><MoneyText paise={rr.totalPaise} /></Meta>
             <Meta label="Submitted"><DateText at={rr.submittedAt} /></Meta>
-            <Meta label="Instruments"><span className="font-mono text-[13px]">{instruments.map((i) => i.instrumentNo).join(", ")}</span></Meta>
+            <Meta label="Instruments"><span className="font-mono text-[0.8125rem]">{instruments.map((i) => i.instrumentNo).join(", ")}</span></Meta>
             <Meta label="Decided">{rr.decidedAt ? <DateText at={rr.decidedAt} /> : "—"}</Meta>
           </>
         }
@@ -78,7 +78,7 @@ export default function InstitutionReleaseTimelinePage() {
 
       <ReleaseStepper status={rr.status} />
 
-      <p className="flex items-start gap-2 rounded-lg border bg-card px-4 py-3 text-sm shadow-soft">
+      <p className="flex items-start gap-2 rounded-lg border bg-card px-4 py-3 text-sm">
         <Info className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
         <span>
           <span className="font-medium">What happens next: </span>

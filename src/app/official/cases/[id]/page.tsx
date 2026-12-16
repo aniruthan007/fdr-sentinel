@@ -137,7 +137,7 @@ export default function CaseWorkbenchPage() {
             )}
             <Meta label="Lineage">
               {primary?.predecessorInstrumentId ? (
-                <span className="inline-flex items-center gap-1 font-mono text-[13px]">
+                <span className="inline-flex items-center gap-1 font-mono text-[0.8125rem]">
                   <GitBranch className="size-3.5 text-muted-foreground" aria-hidden />
                   {d.instruments.find((i) => i.id === primary.predecessorInstrumentId)?.instrumentNo}
                 </span>

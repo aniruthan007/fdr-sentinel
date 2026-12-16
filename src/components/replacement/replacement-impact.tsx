@@ -33,7 +33,7 @@ const OVERALL_CLASS: Record<ReplacementImpact["overall"], string> = {
 function InstrumentColumn({ title, inst }: { title: string; inst: ImpactInstrument }) {
   return (
     <div className="min-w-0 space-y-1 rounded-lg border p-3">
-      <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{title}</p>
+      <p className="text-xs font-medium text-muted-foreground">{title}</p>
       <IdText value={inst.instrumentNo || "—"} />
       <p className="truncate text-xs text-muted-foreground">{inst.bankName}</p>
       <MoneyText paise={inst.amountPaise} className="block text-sm font-medium" />
@@ -75,7 +75,7 @@ export function ReplacementImpactView({ impact, obligationLabel, compact }: { im
         {impact.overall === "ok" ? <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden /> : <ShieldQuestion className="mt-0.5 size-4 shrink-0" aria-hidden />}
         <span>
           {impact.overallLabel}
-          <span className="block text-[11px] font-normal opacity-90">Deterministic checks to support review. Not an approval and not a finding of wrongdoing.</span>
+          <span className="block text-xs font-normal opacity-90">Deterministic checks to support review. Not an approval and not a finding of wrongdoing.</span>
         </span>
       </div>
 
@@ -123,7 +123,7 @@ export function ReplacementImpactView({ impact, obligationLabel, compact }: { im
         {ordered.map((f) => <FindingRow key={f.code} f={f} />)}
       </ul>
       {!compact && (
-        <p className="text-[11px] text-pretty text-muted-foreground">
+        <p className="text-xs text-pretty text-muted-foreground">
           Demo assumptions, not statutory rules: coverage runs from deposit date to maturity date inclusive (IST calendar days); the successor is
           needed from the day after the original matures; no grace period is assumed. Amounts are compared on one day — the handover, or the
           successor&apos;s deposit date if later — counting only instruments in force that day. The original is never counted alongside its own
@@ -163,15 +163,15 @@ function ReviewLine({ r, currentVersion }: { r: ReviewRecord | undefined; curren
   return (
     <div className="min-w-0 space-y-0.5">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className={cn("inline-flex h-5 items-center rounded-md border px-1.5 text-[11px] font-medium", meta.className)}>{meta.label}</span>
-        <span className="rounded border border-dashed px-1 font-mono text-[10px] text-muted-foreground" title="Who or what produced this result">{r.source}</span>
-        {r.evidenceVersion !== null && <span className="font-mono text-[10px] text-muted-foreground">receipt v{r.evidenceVersion}</span>}
-        {r.reference && <IdText value={r.reference} className="text-[11px]" />}
+        <span className={cn("inline-flex h-5 items-center rounded-md border px-1.5 text-xs font-medium", meta.className)}>{meta.label}</span>
+        <span className="rounded border border-dashed px-1 font-mono text-[0.6875rem] text-muted-foreground" title="Who or what produced this result">{r.source}</span>
+        {r.evidenceVersion !== null && <span className="font-mono text-[0.6875rem] text-muted-foreground">receipt v{r.evidenceVersion}</span>}
+        {r.reference && <IdText value={r.reference} className="text-xs" />}
       </div>
       <p className="text-xs text-pretty">{r.summary}</p>
       {r.reason && r.status !== "complete" && <p className="text-xs text-pretty text-status-warning">{r.reason}</p>}
       {r.recordedAt && (
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           {r.recordedBy === "system" ? "Automated" : userName(r.recordedBy)} · <DateText at={r.recordedAt} />
         </p>
       )}
@@ -193,9 +193,9 @@ function InstrumentReviews({ data, inst, role, canRequestBank }: { data: DemoDat
     <div className="space-y-2 px-4 py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{role}</p>
+          <p className="text-xs font-medium text-muted-foreground">{role}</p>
           <IdText value={inst.instrumentNo} />
-          <p className="text-[11px] text-muted-foreground">Current evidence: {doc ? `${doc.fileName} · v${doc.version}` : "no receipt on file"}</p>
+          <p className="text-xs text-muted-foreground">Current evidence: {doc ? `${doc.fileName} · v${doc.version}` : "no receipt on file"}</p>
         </div>
         {canRequestBank && reviewable && !bankDone && doc && (
           <Button size="xs" variant="outline" className="gap-1" disabled={busy} onClick={() => run(() => requestBank({ instrumentId: inst.id }), "Bank confirmation recorded (SIMULATED source)")}>
@@ -208,7 +208,7 @@ function InstrumentReviews({ data, inst, role, canRequestBank }: { data: DemoDat
           <li key={kind} className="grid gap-1 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-3">
             <div>
               <p className="text-xs font-medium">{REVIEW_KIND_LABELS[kind]}</p>
-              <p className="text-[11px] text-muted-foreground">{REVIEW_KIND_MEANING[kind]}</p>
+              <p className="text-xs text-muted-foreground">{REVIEW_KIND_MEANING[kind]}</p>
             </div>
             <ReviewLine r={currentReview(data, inst.id, kind)} currentVersion={doc?.version ?? null} kind={kind} />
           </li>
@@ -222,7 +222,7 @@ function InstrumentReviews({ data, inst, role, canRequestBank }: { data: DemoDat
           {showHistory && (
             <ol className="mt-1 space-y-1 border-l pl-3">
               {history.map((r) => (
-                <li key={r.id} className="text-[11px] text-muted-foreground">
+                <li key={r.id} className="text-xs text-muted-foreground">
                   <span className="font-medium text-foreground">{REVIEW_KIND_LABELS[r.kind]}</span> · {REVIEW_STATUS[r.status].label}
                   {r.evidenceVersion !== null && ` · receipt v${r.evidenceVersion}`}
                   {r.supersededById && " · superseded"} · <DateText at={r.createdAt} />

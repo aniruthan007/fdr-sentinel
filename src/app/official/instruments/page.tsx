@@ -1,17 +1,16 @@
 "use client";
 
 import { Suspense, useMemo } from "react";
-import { useSearchParams } from "next/navigation";
-import { FileStack, Landmark, TriangleAlert, CalendarClock } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { DataTable } from "@/components/data-table";
-import { MoneyText } from "@/components/money-text";
-import { PortalPage } from "@/components/portal-page";
-import { StatCard } from "@/components/stat-card";
+import { RegisterBar } from "@/components/instrument/register-bar";
+import { PortalPage, Section } from "@/components/portal-page";
+import { Button } from "@/components/ui/button";
 import { instrumentColumns } from "@/components/tables/columns";
-import { instrumentDisplayStatus } from "@/lib/status";
+import { REGISTER_META, REGISTER_STATES, registerStateOf, type RegisterState } from "@/lib/register";
 import { useDemoData, useToday } from "@/store/hooks";
 
-/** Supports ?q= deep links from the ⌘K palette. */
+/** Supports ?q= deep links from the ⌘K palette and ?state= from the overview. */
 export default function InstrumentsPage() {
   return (
     <Suspense>
@@ -21,25 +20,34 @@ export default function InstrumentsPage() {
 }
 
 function InstrumentsPageInner() {
-  const q = useSearchParams().get("q") ?? "";
+  const params = useSearchParams();
+  const router = useRouter();
+  const q = params.get("q") ?? "";
+  const state = REGISTER_STATES.find((s) => s === params.get("state")) ?? null;
   const d = useDemoData();
   const today = useToday();
   const columns = useMemo(() => instrumentColumns(d, today, { institution: true }), [d, today]);
-  const active = d.instruments.filter((i) => i.status === "active");
+  const rows = useMemo(() => (state ? d.instruments.filter((i) => registerStateOf(i, today) === state) : d.instruments), [d, state, today]);
+
+  function choose(s: RegisterState) {
+    router.replace(s === state ? "/official/instruments" : `/official/instruments?state=${s}`, { scroll: false });
+  }
 
   return (
-    <PortalPage
-      href="/official/instruments"
-      stats={
-        <>
-          <StatCard label="Instruments" value={d.instruments.length} hint="FDR · RPGF · RTGS, with history" icon={FileStack} />
-          <StatCard label="Active value" value={<MoneyText paise={active.reduce((s, i) => s + i.amountPaise, 0)} compact />} hint={`${active.length} active`} icon={Landmark} />
-          <StatCard label="Needs correction" value={d.instruments.filter((i) => i.status === "needs_correction").length} icon={TriangleAlert} tone="warning" />
-          <StatCard label="Near maturity" value={d.instruments.filter((i) => instrumentDisplayStatus(i, today) === "near_maturity").length} icon={CalendarClock} tone="warning" />
-        </>
-      }
-    >
-      <DataTable key={q} initialFilter={q} columns={columns} data={d.instruments} searchPlaceholder="Search instrument, bank or institution" initialSorting={[{ id: "maturity", desc: false }]} />
+    <PortalPage href="/official/instruments">
+      <RegisterBar english instruments={d.instruments} today={today} selected={state} onSelect={choose} />
+      <Section
+        title={state ? `${REGISTER_META[state].label} instruments` : "All instruments, with history"}
+        aside={
+          state && (
+            <Button variant="outline" size="sm" onClick={() => choose(state)}>
+              Show all
+            </Button>
+          )
+        }
+      >
+        <DataTable key={`${q}-${state}`} initialFilter={q} columns={columns} data={rows} searchPlaceholder="Search instrument, bank or institution" initialSorting={[{ id: "maturity", desc: false }]} />
+      </Section>
     </PortalPage>
   );
 }

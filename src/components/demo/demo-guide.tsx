@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { PlayCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { JUDGE_SCENARIO } from "@/data/scenario";
@@ -39,32 +38,34 @@ export function DemoGuide() {
   }
 
   return (
-    <section id="demo-guide-section" aria-labelledby="demo-guide" className="mt-10 scroll-mt-4 rounded-xl border bg-card p-5 shadow-soft sm:p-6">
+    <section id="demo-guide-section" aria-labelledby="demo-guide" className="mt-14 scroll-mt-6 border-t pt-10 sm:mt-16">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
-          <h2 id="demo-guide" className="text-lg font-semibold tracking-tight">Demo guide · replacement impact</h2>
-          <p className="max-w-2xl text-sm text-muted-foreground">
-            One repeatable story, about 4 minutes: original → replacement draft → impact explanation → pending evidence and
-            review → permitted resolution → separate official decision. All records are synthetic; bank and clearance responses
-            are SIMULATED.
+          <h2 id="demo-guide" className="display text-2xl sm:text-3xl">Judge walkthrough: one replacement, start to finish</h2>
+          <p className="max-w-2xl pt-1 text-pretty text-muted-foreground">
+            About 4 minutes. An FDR is replaced by one that is too small and starts too late, the portal catches both, the
+            institution corrects it, and an approver records the decision. All records are synthetic; bank and clearance
+            responses are SIMULATED.
           </p>
         </div>
-        <Button onClick={start} disabled={!ready || busy} className="shrink-0 gap-2">
-          <PlayCircle className="size-4" /> {busy ? "Resetting…" : "Start judge scenario"}
+        <Button onClick={start} disabled={!ready || busy} className="h-11 shrink-0 px-5 font-semibold">
+          {busy ? "Resetting…" : "Start judge scenario"}
         </Button>
       </div>
-      <ol className="mt-5 space-y-3">
+      <ol className="mt-6 border-t-2 border-band dark:border-border">
         {STEPS.map((s, i) => (
-          <li key={i} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-2 text-sm">
-            <span className="flex size-6 items-center justify-center rounded-full bg-accent font-mono text-xs text-accent-foreground">{i + 1}</span>
-            <div className="min-w-0 space-y-0.5">
-              <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{s.role}</p>
-              <p className="text-pretty [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-[12px]">{s.text}</p>
+          <li key={i} className="grid gap-x-6 gap-y-1 border-b py-4 text-[0.9375rem] md:grid-cols-[14rem_minmax(0,1fr)]">
+            <p className="flex items-baseline gap-3 font-semibold">
+              <span className="font-display text-lg font-bold text-muted-foreground tabular">{i + 1}</span>
+              {s.role}
+            </p>
+            <div className="min-w-0">
+              <p className="text-pretty [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-xs">{s.text}</p>
             </div>
           </li>
         ))}
       </ol>
-      <p className="mt-5 border-t pt-4 text-xs text-pretty text-muted-foreground">
+      <p className="mt-5 max-w-4xl text-sm text-pretty text-muted-foreground">
         <b className="text-foreground">Optional stale-decision check:</b> before step 6, open this site in a second tab of the same browser as the
         Institution Owner and upload a new FDR receipt for <code className="font-mono">{JUDGE_SCENARIO.successorNo}</code> under <b>Documents</b>. The
         Approver&apos;s open case shows <i>This case changed after you opened it</i>, and a decision on the old view is rejected; the new receipt

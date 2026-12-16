@@ -21,13 +21,13 @@ function Provenance({ value }: { value: ProvenanceValue }) {
   if (value === "verified") return <span className="text-xs text-status-success">Verified</span>;
   if (value === "brief") {
     return (
-      <span className="rounded border border-status-info-border px-1.5 py-0.5 text-[11px] font-medium text-status-info" title="Item taken from the project brief; handbook page not yet linked">
+      <span className="rounded border border-status-info-border px-1.5 py-0.5 text-xs font-medium text-status-info" title="Item taken from the project brief; handbook page not yet linked">
         FROM BRIEF
       </span>
     );
   }
   return (
-    <span className="rounded border border-dashed border-status-warning-border px-1.5 py-0.5 text-[11px] font-medium text-status-warning" title="Placeholder pending verification against the handbook">
+    <span className="rounded border border-dashed border-status-warning-border px-1.5 py-0.5 text-xs font-medium text-status-warning" title="Placeholder pending verification against the handbook">
       DEMO CONFIG
     </span>
   );

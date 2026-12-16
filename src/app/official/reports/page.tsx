@@ -5,6 +5,8 @@ import { Download, Percent, Landmark, Timer, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/data-table";
 import { MoneyText } from "@/components/money-text";
+import { RegisterBar } from "@/components/instrument/register-bar";
+import { MeasuresTable } from "@/components/measures-table";
 import { PortalPage, Section } from "@/components/portal-page";
 import { StatCard } from "@/components/stat-card";
 import { institutionColumns } from "@/components/tables/columns";
@@ -85,6 +87,16 @@ export default function ReportsPage() {
         </>
       }
     >
+      <Section title="Deposits by state">
+        <RegisterBar english instruments={d.instruments} today={today} />
+      </Section>
+      <Section title="Improvement measures asked for in SIH26265">
+        <p className="max-w-3xl text-sm text-pretty text-muted-foreground">
+          Readings taken from the synthetic records now in this browser. They show what the portal measures, not a result
+          achieved; a before-and-after comparison needs a baseline from a pilot.
+        </p>
+        <MeasuresTable data={d} today={today} english />
+      </Section>
       <Section title="Coverage by institution">
         <DataTable columns={columns} data={d.institutions} />
       </Section>

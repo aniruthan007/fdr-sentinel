@@ -38,7 +38,7 @@ function InstitutionsPageInner() {
         </>
       }
     >
-      <DataTable key={q} initialFilter={q} columns={columns} data={d.institutions} searchPlaceholder="Search institution or reference" />
+      <DataTable key={q} initialFilter={q} columns={columns} data={d.institutions} searchPlaceholder="Search institution, reference or state" />
     </PortalPage>
   );
 }

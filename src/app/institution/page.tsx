@@ -2,13 +2,13 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, CalendarClock, CheckCircle2, FileCheck2, Landmark, ScanSearch, Send, Undo2 } from "lucide-react";
+import { AlertTriangle, ArrowRight, CalendarClock, CheckCircle2, ScanSearch, Send, Undo2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { DateText } from "@/components/date-text";
 import { MoneyText } from "@/components/money-text";
 import { PageHeader } from "@/components/page-header";
-import { StatCard } from "@/components/stat-card";
+import { RegisterBar } from "@/components/instrument/register-bar";
 import { ObligationCover } from "@/components/institution/obligation-cover";
 import { daysBetween, formatRelativeDays } from "@/lib/dates";
 import { correctionMessage, latestCaseFor, renewalInProgress } from "@/lib/institution";
@@ -27,11 +27,7 @@ interface Attention {
   cta: string;
 }
 
-const TONE = {
-  danger: "border-status-danger-border bg-status-danger-bg text-status-danger",
-  warning: "border-status-warning-border bg-status-warning-bg text-status-warning",
-  info: "border-status-info-border bg-status-info-bg text-status-info",
-};
+const TONE = { danger: "text-status-danger", warning: "text-status-warning", info: "text-status-info" };
 
 export default function InstitutionOverviewPage() {
   const d = useDemoData();
@@ -68,7 +64,7 @@ export default function InstitutionOverviewPage() {
     const unconfirmed = d.documents.filter((x) => x.institutionId === instId && x.status === "extracted");
     for (const doc of unconfirmed) {
       const n = d.extractions.filter((e) => e.documentId === doc.id && !e.confirmedAt).length;
-      if (n) items.push({ key: `conf-${doc.id}`, tone: "info", icon: ScanSearch, title: `Confirm ${n} extracted field${n > 1 ? "s" : ""}`, body: `${doc.fileName} — check the values read from your receipt.`, href: `/institution/documents?doc=${doc.id}`, cta: "Confirm" });
+      if (n) items.push({ key: `conf-${doc.id}`, tone: "info", icon: ScanSearch, title: `Confirm ${n} extracted field${n > 1 ? "s" : ""}`, body: `Check the values read from ${doc.fileName}.`, href: `/institution/documents?doc=${doc.id}`, cta: "Confirm" });
     }
     for (const inst of active) {
       const st = instrumentDisplayStatus(inst, today);
@@ -86,7 +82,6 @@ export default function InstitutionOverviewPage() {
   const activity = d.audit.filter((e) => e.institutionId === instId).slice(-6).reverse();
   // Cover in force today, not acceptance status: see src/lib/coverage.ts.
   const cover = coverInForce(d, today, instId);
-  const maturing = active.filter((i) => ["near_maturity", "matured"].includes(instrumentDisplayStatus(i, today))).length;
 
   return (
     <div className="space-y-8">
@@ -94,28 +89,31 @@ export default function InstitutionOverviewPage() {
         <Button asChild size="sm" className="gap-1.5"><Link href="/institution/releases/new"><Undo2 className="size-3.5" /> Request a release</Link></Button>
       } />
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Deposit cover in force today" value={<MoneyText paise={cover} compact />} hint={`${active.length} accepted active instruments`} icon={Landmark} href="/institution/deposits" />
-        <StatCard label="Needs your attention" value={attention.filter((a) => a.tone !== "info").length} hint="Corrections, flags and renewals" icon={AlertTriangle} tone={attention.some((a) => a.tone === "danger") ? "danger" : "default"} />
-        <StatCard label="Maturing ≤ 30 days" value={maturing} hint="Renew before maturity" icon={CalendarClock} tone={maturing ? "warning" : "default"} href="/institution/renewals" />
-        <StatCard label="Open release requests" value={openReleases.length} hint="Track clearances and decision" icon={Undo2} href="/institution/releases" />
-      </div>
+      <section aria-labelledby="my-register">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4">
+          <h2 id="my-register" className="text-base font-bold">Your deposits by state</h2>
+          <p className="text-sm text-muted-foreground">
+            <MoneyText paise={cover} compact className="font-semibold text-foreground" /> of cover in force today
+          </p>
+        </div>
+        <RegisterBar english instruments={mine} today={today} />
+      </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold">Needs your attention</h2>
+        <h2 className="text-base font-bold">Needs your attention{attention.length > 0 && <span className="ml-2 font-normal text-muted-foreground tabular">{attention.length}</span>}</h2>
         {attention.length === 0 ? (
-          <p className="flex items-center gap-2 rounded-lg border bg-card px-4 py-3 text-sm text-muted-foreground shadow-soft">
+          <p className="flex items-center gap-2 rounded-lg border bg-card px-4 py-3 text-sm text-muted-foreground">
             <CheckCircle2 className="size-4 text-status-success" /> Nothing waiting on you.
           </p>
         ) : (
-          <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-soft">
+          <ul className="divide-y border border-t-2 border-t-band bg-card dark:border-t-border">
             {attention.map((a) => (
               <li key={a.key} className="flex items-start gap-3 px-4 py-3">
-                <span className={cn("mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md border", TONE[a.tone])}>
-                  <a.icon className="size-3.5" aria-hidden />
+                <span className={cn("mt-0.5 shrink-0", TONE[a.tone])}>
+                  <a.icon className="size-5" aria-hidden />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium">{a.title}</p>
+                  <p className="font-semibold">{a.title}</p>
                   <p className="text-sm text-pretty text-muted-foreground">{a.body}</p>
                 </div>
                 <Button asChild size="sm" variant={a.tone === "danger" ? "default" : "outline"} className="shrink-0 gap-1">
@@ -131,10 +129,10 @@ export default function InstitutionOverviewPage() {
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Deposit cover by obligation</h2>
+          <h2 className="text-base font-bold">Deposit cover by obligation</h2>
           <Link href="/institution/deposits" className="text-xs font-medium text-primary hover:underline">Deposit register</Link>
         </div>
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid pr-px pb-px md:grid-cols-3">
           {obligations.map((o) => (
             <ObligationCover key={o.id} data={d} obligation={o} />
           ))}
@@ -142,12 +140,11 @@ export default function InstitutionOverviewPage() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold">Recent activity</h2>
-        <ol className="divide-y overflow-hidden rounded-xl border bg-card shadow-soft">
+        <h2 className="text-base font-bold">Recent activity</h2>
+        <ol className="divide-y border border-t-2 border-t-band bg-card dark:border-t-border">
           {activity.map((e) => (
             <li key={e.seq} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-4 py-2.5">
               <span className="flex min-w-0 items-center gap-2 text-sm">
-                <FileCheck2 className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
                 <span className="truncate">{e.summary}</span>
               </span>
               <span className="text-xs text-muted-foreground">

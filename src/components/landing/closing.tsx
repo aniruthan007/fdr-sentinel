@@ -1,46 +1,44 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+"use client";
+
+import { RoleEntry } from "@/components/role-entry";
 import { Brand } from "@/components/shell/brand";
-import { Container, Reveal } from "./primitives";
+import { useT } from "@/lib/display-prefs";
+import { Container, LandingSection } from "./primitives";
 
 export function FinalCta() {
+  const t = useT();
   return (
-    <section className="border-t py-16 sm:py-24">
-      <Container>
-        <Reveal className="flex flex-col items-start gap-6 rounded-2xl border bg-card p-8 shadow-soft sm:p-12 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-xl space-y-2">
-            <h2 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">See it work in under a minute.</h2>
-            <p className="text-pretty text-muted-foreground">
-              Pick a role — institution, processing officer, clearance officer, approver or auditor — and land in a
-              populated portal. Switch roles any time; reset whenever you like.
-            </p>
-          </div>
-          <Button asChild size="lg" className="h-10 shrink-0 gap-2 px-5">
-            <Link href="/enter">
-              Launch demo
-              <ArrowRight className="size-4" />
-            </Link>
-          </Button>
-        </Reveal>
-      </Container>
-    </section>
+    <LandingSection
+      id="roles"
+      title={t("Follow one file through five roles.", "एक फ़ाइल, पाँच भूमिकाएँ।")}
+      lede={t(
+        "Choose a role to open its portal. No sign-up. What you do as one role is waiting when you switch to the next.",
+        "पोर्टल खोलने के लिए भूमिका चुनें। पंजीकरण नहीं। एक भूमिका में किया गया कार्य अगली भूमिका में दिखता है।",
+      )}
+    >
+      <RoleEntry />
+    </LandingSection>
   );
 }
 
 export function SiteFooter() {
+  const t = useT();
   return (
-    <footer className="border-t">
-      <Container className="flex flex-col gap-6 py-10 sm:flex-row sm:items-start sm:justify-between">
-        <div className="space-y-2">
-          <Brand href="/" />
-          <p className="text-sm text-muted-foreground">Team MAVERICKS · Team ID SIH1277 · Smart India Hackathon 2026</p>
-          <p className="text-xs text-muted-foreground italic">Not following the pack.</p>
+    <footer className="bg-band text-band-foreground">
+      <Container className="grid gap-8 py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <div className="space-y-3">
+          <Brand href="/" onBand />
+          <p className="text-sm text-band-muted">
+            Smart India Hackathon 2026, SIH26265
+            <br />
+            Team MAVERICKS, Team ID SIH1277
+          </p>
         </div>
-        <p className="max-w-md text-xs text-pretty text-muted-foreground sm:text-right">
-          Prototype for evaluation only. All data is synthetic and the app is not connected to AICTE, any bank or any
-          government system. Institutions, banks, people and FDR numbers are fictional. This is a proposal, not an
-          official site.
+        <p className="max-w-prose text-sm text-pretty text-band-muted md:justify-self-end">
+          {t(
+            "This is a student prototype, not an official website. It is not endorsed by or connected to AICTE, any bank or any government system. Every institution, bank, person and FDR number is fictional, and everything you do stays in this browser.",
+            "यह विद्यार्थियों का प्रोटोटाइप है, आधिकारिक वेबसाइट नहीं। यह एआईसीटीई, किसी बैंक या किसी सरकारी प्रणाली से संबद्ध या समर्थित नहीं है। सभी संस्थान, बैंक, व्यक्ति और एफडीआर संख्याएँ काल्पनिक हैं, और आपका हर कार्य इसी ब्राउज़र में रहता है।",
+          )}
         </p>
       </Container>
     </footer>

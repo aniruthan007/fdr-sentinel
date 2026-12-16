@@ -191,7 +191,7 @@ export function clearanceColumns(d: DemoData, action?: (c: ClearanceRecord) => R
       cell: ({ row: { original: r } }) => (
         <span className="inline-flex items-center gap-1.5">
           {CLEARANCE_DEPARTMENT_LABELS[r.department]}
-          <span className="rounded border border-dashed px-1 font-mono text-[10px] text-muted-foreground" title="Mock adapter — no real department system is connected">
+          <span className="rounded border border-dashed px-1 font-mono text-[0.6875rem] text-muted-foreground" title="Mock adapter — no real department system is connected">
             {r.source}
           </span>
         </span>
@@ -232,7 +232,7 @@ export function institutionColumns(d: DemoData, today: ISODate): ColumnDef<Insti
     {
       id: "name",
       header: "Institution",
-      accessorFn: (r) => `${r.name} ${r.refCode}`,
+      accessorFn: (r) => `${r.name} ${r.refCode} ${r.city} ${r.state}`,
       cell: ({ row: { original: r } }) => (
         <div className="min-w-0">
           <p className="font-medium">{r.name}</p>

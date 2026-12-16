@@ -17,9 +17,7 @@ export function EmptyState({ title, description, icon: Icon = Inbox, action, cla
         className,
       )}
     >
-      <div className="flex size-10 items-center justify-center rounded-lg border bg-card text-muted-foreground shadow-soft">
-        <Icon className="size-5" aria-hidden />
-      </div>
+      <Icon className="size-6 text-muted-foreground" aria-hidden />
       <div className="space-y-1">
         <p className="text-sm font-medium text-foreground">{title}</p>
         {description && <p className="max-w-sm text-sm text-muted-foreground">{description}</p>}

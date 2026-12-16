@@ -82,7 +82,7 @@ export function DataTable<T>({
         </div>
       )}
 
-      <div className="overflow-hidden rounded-lg border bg-card shadow-soft">
+      <div className="overflow-hidden border border-t-2 border-t-band bg-card dark:border-t-border">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
@@ -92,7 +92,7 @@ export function DataTable<T>({
                     const sortable = header.column.getCanSort();
                     const dir = header.column.getIsSorted();
                     return (
-                      <TableHead key={header.id} className="h-10 text-xs font-medium text-muted-foreground">
+                      <TableHead key={header.id} className="h-10 bg-muted/60 text-xs font-semibold text-foreground first:pl-4 last:pr-4">
                         {header.isPlaceholder ? null : sortable ? (
                           <button
                             type="button"
@@ -136,7 +136,7 @@ export function DataTable<T>({
                     className={cn(onRowClick && "cursor-pointer")}
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id} className="py-2.5">
+                      <TableCell key={cell.id} className="py-3 first:pl-4 last:pr-4">
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </TableCell>
                     ))}

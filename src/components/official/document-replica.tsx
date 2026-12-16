@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import { SecurityPaper } from "@/components/instrument/security-paper";
 import { DOCUMENT_KIND_LABELS, EXTRACTION_FIELD_LABELS, RECEIPT_LAYOUT } from "@/data/documents";
 import type { DocumentExtraction, DocumentRecord, ExtractionField, FinancialInstrument } from "@/types";
 
@@ -45,15 +46,15 @@ interface ReplicaProps {
  */
 export function DocumentReplica(props: ReplicaProps) {
   return (
-    <div className="@container relative aspect-[1.55/1] w-full overflow-hidden rounded-md border bg-[#fbfaf7] text-[#1d2433] shadow-soft select-none dark:bg-[#ece9e1]">
+    <SecurityPaper plain={props.document.kind !== "fdr_receipt"} className={cn("shadow-paper", props.document.kind !== "fdr_receipt" && "bg-[#fbfcfa]")}>
       {props.document.kind === "fdr_receipt" ? <Receipt {...props} /> : <Letter {...props} />}
       <span
         aria-hidden
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-[18deg] text-[6cqw] font-bold tracking-[0.2em] whitespace-nowrap text-[#1d2433]/[0.05]"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-[18deg] text-[6cqw] font-bold tracking-[0.2em] whitespace-nowrap text-paper-ink/[0.05]"
       >
         SYNTHETIC · NOT VALID
       </span>
-    </div>
+    </SecurityPaper>
   );
 }
 
@@ -78,20 +79,17 @@ function Receipt({ extractions, instrument, institutionName, activeField, onSele
   return (
     <>
       {/* Static print */}
-      <div className="absolute inset-x-[5%] top-[4%] h-px" aria-hidden />
-      <p className="absolute top-[7%] right-[8%] text-[1.9cqw] font-semibold tracking-[0.12em] text-[#1d2433]/70">
+      <p className="absolute top-[7%] right-[8%] text-[2cqw] font-bold">
         FIXED DEPOSIT RECEIPT
       </p>
-      <p className="absolute top-[12.5%] left-[8%] text-[1.35cqw] text-[#1d2433]/60">
+      <p className="absolute top-[12.5%] left-[8%] text-[1.5cqw] text-paper-ink/75">
         {instrument ? `${instrument.branch} · IFSC ${instrument.ifsc}` : ""}
       </p>
-      <div className="absolute top-[15.5%] right-[5%] left-[5%] h-px bg-[#1d2433]/20" aria-hidden />
-      <div className="absolute top-[70%] right-[5%] left-[5%] h-px bg-[#1d2433]/15" aria-hidden />
-      <p className="absolute top-[73%] left-[8%] w-[52%] text-[1.15cqw] leading-snug text-[#1d2433]/55">
+      <p className="absolute top-[76%] left-[8%] w-[50%] text-[1.35cqw] leading-snug text-paper-ink/75">
         Interest payable as per the bank&apos;s terms. This receipt is not transferable. Premature withdrawal requires
         the written consent of the lien holder.
       </p>
-      <div className="absolute top-[82%] right-[8%] w-[26%] border-t border-[#1d2433]/40 pt-[0.6cqw] text-center text-[1.2cqw] text-[#1d2433]/60">
+      <div className="absolute top-[82%] right-[8%] w-[26%] border-t border-paper-ink/50 pt-[0.6cqw] text-center text-[1.4cqw] text-paper-ink/75">
         Authorised signatory
       </div>
 
@@ -101,14 +99,14 @@ function Receipt({ extractions, instrument, institutionName, activeField, onSele
         return (
           <div key={f} className="absolute" style={{ left: `${box.x * 100}%`, top: `${box.y * 100}%`, width: `${box.w * 100}%`, height: `${box.h * 100}%` }}>
             {!isHeader && PRINTED_LABEL[f] && (
-              <span className="absolute -top-[1.8cqw] left-0 text-[1.15cqw] tracking-wide text-[#1d2433]/55 uppercase">
+              <span className="absolute -top-[2cqw] left-0 text-[1.45cqw] whitespace-nowrap text-paper-ink/75">
                 {PRINTED_LABEL[f]}
               </span>
             )}
             <span
               className={cn(
                 "flex h-full items-center truncate",
-                isHeader ? "text-[2.6cqw] font-bold tracking-tight" : f === "amount" ? "font-mono text-[2.3cqw] font-semibold" : "font-mono text-[1.75cqw]",
+                isHeader ? "font-display text-[3.2cqw] font-extrabold" : f === "amount" ? "text-[2.9cqw] font-bold tabular" : f === "instrument_no" ? "font-mono text-[1.95cqw] font-medium" : "text-[2.05cqw] font-semibold tabular",
               )}
             >
               {value(f)}
@@ -132,9 +130,9 @@ function Receipt({ extractions, instrument, institutionName, activeField, onSele
               "absolute rounded-[0.4cqw] border-2 transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-primary",
               active
                 ? low
-                  ? "border-status-warning bg-status-warning/15"
-                  : "border-primary bg-primary/10"
-                : "border-transparent hover:border-primary/40 hover:bg-primary/5",
+                  ? "border-[#b06a00] bg-[#d08000]/15"
+                  : "border-[#134a94] bg-[#134a94]/10"
+                : "border-transparent hover:border-[#134a94]/40 hover:bg-[#134a94]/5",
             )}
             style={{
               left: `calc(${e.bbox.x * 100}% - 0.6cqw)`,
@@ -146,8 +144,8 @@ function Receipt({ extractions, instrument, institutionName, activeField, onSele
             {active && (
               <span
                 className={cn(
-                  "absolute -top-[3.2cqw] right-0 rounded-[0.4cqw] px-[0.8cqw] py-[0.2cqw] font-sans text-[1.3cqw] font-medium whitespace-nowrap text-white",
-                  low ? "bg-status-warning" : "bg-primary",
+                  "absolute -top-[3.2cqw] right-0 rounded-[0.4cqw] px-[0.8cqw] py-[0.2cqw] font-sans text-[1.6cqw] font-semibold whitespace-nowrap text-white",
+                  low ? "bg-[#8a4b00]" : "bg-[#134a94]",
                 )}
               >
                 {EXTRACTION_FIELD_LABELS[e.field]} · {Math.round(e.confidence * 100)}%
@@ -164,16 +162,16 @@ function Letter({ document, institutionName }: ReplicaProps) {
   return (
     <div className="absolute inset-[6%] flex flex-col">
       <p className="text-[2.2cqw] font-bold tracking-tight">{institutionName}</p>
-      <div className="mt-[1cqw] h-px bg-[#1d2433]/20" />
+      <div className="mt-[1cqw] h-px bg-paper-ink/20" />
       <p className="mt-[3cqw] text-center text-[1.9cqw] font-semibold tracking-[0.1em] uppercase">{DOCUMENT_KIND_LABELS[document.kind]}</p>
       <div className="mt-[3cqw] space-y-[1.4cqw]" aria-hidden>
         {[92, 88, 95, 70, 90, 84, 60].map((w, i) => (
-          <div key={i} className="h-[0.9cqw] rounded-full bg-[#1d2433]/12" style={{ width: `${w}%` }} />
+          <div key={i} className="h-[0.9cqw] rounded-full bg-paper-ink/12" style={{ width: `${w}%` }} />
         ))}
       </div>
-      <div className="mt-auto flex items-end justify-between text-[1.25cqw] text-[#1d2433]/60">
+      <div className="mt-auto flex items-end justify-between text-[1.25cqw] text-paper-ink/60">
         <span className="font-mono">{document.fileName}</span>
-        <span className="w-[28%] border-t border-[#1d2433]/40 pt-[0.6cqw] text-center">Signature &amp; seal</span>
+        <span className="w-[28%] border-t border-paper-ink/40 pt-[0.6cqw] text-center">Signature &amp; seal</span>
       </div>
     </div>
   );

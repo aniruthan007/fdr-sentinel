@@ -5,6 +5,7 @@ import { MotionConfig } from "motion/react";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { DisplayPrefsProvider } from "@/lib/display-prefs";
 import { DEMO_STORAGE_KEY, useDemoStore } from "@/store/demo-store";
 
 function DemoBootstrap() {
@@ -32,13 +33,15 @@ function DemoBootstrap() {
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+    <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
       <MotionConfig reducedMotion="user">
-        <TooltipProvider delayDuration={200}>
-          <DemoBootstrap />
-          {children}
-          <Toaster position="bottom-right" />
-        </TooltipProvider>
+        <DisplayPrefsProvider>
+          <TooltipProvider delayDuration={200}>
+            <DemoBootstrap />
+            {children}
+            <Toaster position="bottom-right" />
+          </TooltipProvider>
+        </DisplayPrefsProvider>
       </MotionConfig>
     </ThemeProvider>
   );

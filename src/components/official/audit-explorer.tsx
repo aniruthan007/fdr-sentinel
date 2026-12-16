@@ -66,7 +66,7 @@ export function AuditExplorer({ events }: { events: AuditEvent[] }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-soft lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap gap-2">
           <Button onClick={() => verify(chain, tamperSeq !== null)} disabled={busy} className="gap-1.5">
             <ShieldCheck className="size-4" /> Verify integrity
@@ -124,17 +124,17 @@ export function AuditExplorer({ events }: { events: AuditEvent[] }) {
           ))}
       </div>
 
-      <div className="overflow-hidden rounded-xl border bg-card shadow-soft">
+      <div className="overflow-hidden border border-t-2 border-t-band bg-card dark:border-t-border">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[46rem] text-sm">
             <thead>
-              <tr className="border-b text-left text-xs text-muted-foreground">
-                <th className="w-10 px-3 py-2 font-medium">#</th>
-                <th className="px-3 py-2 font-medium">When (IST)</th>
-                <th className="px-3 py-2 font-medium">Actor</th>
-                <th className="px-3 py-2 font-medium">Event</th>
-                <th className="px-3 py-2 font-medium">prev → hash</th>
-                <th className="w-24 px-3 py-2 font-medium">Integrity</th>
+              <tr className="border-b bg-muted/60 text-left text-xs">
+                <th className="w-10 px-3 py-3 font-semibold">#</th>
+                <th className="px-3 py-3 font-semibold">When (IST)</th>
+                <th className="px-3 py-3 font-semibold">Actor</th>
+                <th className="px-3 py-3 font-semibold">Event</th>
+                <th className="px-3 py-3 font-semibold">prev → hash</th>
+                <th className="w-24 px-3 py-3 font-semibold">Integrity</th>
               </tr>
             </thead>
             <tbody>
@@ -154,15 +154,15 @@ export function AuditExplorer({ events }: { events: AuditEvent[] }) {
                     <td className="px-3 py-2 text-xs whitespace-nowrap"><DateText at={e.at} /></td>
                     <td className="px-3 py-2">
                       <p className="text-sm">{e.actorName}</p>
-                      <p className="text-[11px] text-muted-foreground">{e.actorRole === "system" ? "System" : ROLE_LABELS[e.actorRole]}</p>
+                      <p className="text-xs text-muted-foreground">{e.actorRole === "system" ? "System" : ROLE_LABELS[e.actorRole]}</p>
                     </td>
                     <td className="max-w-[22rem] px-3 py-2">
                       <button type="button" onClick={(ev) => { ev.stopPropagation(); setOpenSeq(e.seq); }} className="block max-w-full text-left">
-                        <span className="block font-mono text-[11px] text-muted-foreground">{e.action}</span>
+                        <span className="block font-mono text-xs text-muted-foreground">{e.action}</span>
                         <span className={cn("block truncate", st === "broken" && "font-medium text-status-danger")}>{e.summary}</span>
                       </button>
                     </td>
-                    <td className="px-3 py-2 font-mono text-[11px] whitespace-nowrap text-muted-foreground">
+                    <td className="px-3 py-2 font-mono text-xs whitespace-nowrap text-muted-foreground">
                       {e.prevHash.slice(0, 6)} → <span className="text-foreground">{e.hash.slice(0, 6)}</span>
                     </td>
                     <td className="px-3 py-2 text-xs">
@@ -215,7 +215,7 @@ export function AuditExplorer({ events }: { events: AuditEvent[] }) {
                   <div>
                     <dt className="text-xs text-muted-foreground">Payload</dt>
                     <dd>
-                      <pre className="mt-1 overflow-x-auto rounded-md bg-muted p-2 font-mono text-[11px]">{JSON.stringify(open.payload, null, 2)}</pre>
+                      <pre className="mt-1 overflow-x-auto rounded-md bg-muted p-2 font-mono text-xs">{JSON.stringify(open.payload, null, 2)}</pre>
                     </dd>
                   </div>
                 )}

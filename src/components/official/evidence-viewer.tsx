@@ -78,7 +78,7 @@ export function EvidenceViewer({ data, documents, instruments, institutionId, ac
             <FileText className="size-3.5" aria-hidden />
             {DOCUMENT_KIND_LABELS[d.kind]}
             {(d.version > 1 || supersededIds.has(d.id)) && (
-              <span className={cn("font-mono text-[10px]", supersededIds.has(d.id) && "line-through")}>v{d.version}</span>
+              <span className={cn("font-mono text-[0.6875rem]", supersededIds.has(d.id) && "line-through")}>v{d.version}</span>
             )}
           </button>
         ))}
@@ -96,7 +96,7 @@ export function EvidenceViewer({ data, documents, instruments, institutionId, ac
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
         <span className="font-mono">{doc.fileName}</span>
         <span className="flex items-center gap-2">
-          v{doc.version} · Uploaded <DateText at={doc.uploadedAt} /> · <StatusBadge status={doc.status} className="h-5 text-[11px]" />
+          v{doc.version} · Uploaded <DateText at={doc.uploadedAt} /> · <StatusBadge status={doc.status} className="h-5 text-xs" />
         </span>
       </div>
       {superseded && (
@@ -112,7 +112,7 @@ export function EvidenceViewer({ data, documents, instruments, institutionId, ac
               <ScanSearch className="size-3.5 text-primary" aria-hidden />
               Extracted fields
             </p>
-            <span className="flex items-center gap-2 text-[11px] text-muted-foreground">
+            <span className="flex items-center gap-2 text-xs text-muted-foreground">
               Suggestions only · {extractions[0].source}
               {canConfirm && !superseded && unconfirmed.length > 1 && (
                 <Button size="xs" variant="outline" disabled={busy} onClick={confirmAll}>
@@ -130,13 +130,13 @@ export function EvidenceViewer({ data, documents, instruments, institutionId, ac
                 <li key={e.id} className="min-w-0 sm:border-b sm:odd:border-r">
                   <div className={cn("flex items-center gap-3 px-3 py-2 transition-colors", active && "bg-accent/60")}>
                     <button type="button" onClick={() => onActiveFieldChange(active ? null : e.field)} className="min-w-0 flex-1 text-left" aria-pressed={active}>
-                      <span className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+                      <span className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
                         {EXTRACTION_FIELD_LABELS[e.field]}
                         <span className={cn("tabular", low && "font-medium text-status-warning")} title={low ? "Below the review threshold — check carefully" : undefined}>
                           {pct}%
                         </span>
                       </span>
-                      <span className="block truncate font-mono text-[13px]">{formatFieldValue(e.field, e.value)}</span>
+                      <span className="block truncate font-mono text-[0.8125rem]">{formatFieldValue(e.field, e.value)}</span>
                       <span className="mt-1 block h-1 overflow-hidden rounded-full bg-border">
                         <span className={cn("block h-full rounded-full", low ? "bg-status-warning" : "bg-primary/70")} style={{ width: `${pct}%` }} />
                       </span>
@@ -155,7 +155,7 @@ export function EvidenceViewer({ data, documents, instruments, institutionId, ac
                         Confirm
                       </Button>
                     ) : (
-                      <span className="shrink-0 text-[11px] text-muted-foreground">Unconfirmed</span>
+                      <span className="shrink-0 text-xs text-muted-foreground">Unconfirmed</span>
                     )}
                   </div>
                 </li>

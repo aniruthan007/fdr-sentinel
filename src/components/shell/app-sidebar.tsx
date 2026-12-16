@@ -29,16 +29,16 @@ export function AppSidebar({ portal, onNavigate }: { portal: Portal; onNavigate?
   ).length;
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex h-14 items-center border-b px-4">
-        <Brand href={root} />
+    <div className="flex h-full flex-col text-sidebar-foreground">
+      <div className="flex h-14 items-center border-b border-sidebar-border px-4">
+        <Brand href={root} onBand />
       </div>
 
-      <div className="border-b px-4 py-3">
-        <p className="text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+      <div className="border-b border-sidebar-border px-4 py-3">
+        <p className="text-xs font-medium text-sidebar-foreground/75">
           {portal === "institution" ? "Institution Portal" : "Official Operations"}
         </p>
-        <p className="mt-0.5 truncate text-sm font-medium" title={institution?.name}>
+        <p className="mt-0.5 truncate text-sm font-semibold text-white" title={institution?.name}>
           {institution ? institution.name : ROLE_LABELS[session.role]}
         </p>
       </div>
@@ -46,7 +46,7 @@ export function AppSidebar({ portal, onNavigate }: { portal: Portal; onNavigate?
       <nav className="flex-1 space-y-5 overflow-y-auto px-2 py-4" aria-label="Primary">
         {groups.map((group) => (
           <div key={group}>
-            <p className="px-2 pb-1.5 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">{group}</p>
+            <p className="px-2 pb-1.5 text-xs font-medium text-sidebar-foreground/75">{group}</p>
             <ul className="space-y-0.5">
               {items
                 .filter((i) => i.group === group)
@@ -59,16 +59,16 @@ export function AppSidebar({ portal, onNavigate }: { portal: Portal; onNavigate?
                         onClick={onNavigate}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors",
+                          "relative flex items-center gap-2.5 rounded-sm px-2 py-2 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
                           active
-                            ? "bg-sidebar-accent font-medium text-sidebar-accent-foreground"
+                            ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground before:absolute before:inset-y-1.5 before:-left-2 before:w-1 before:bg-saffron"
                             : "text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
                         )}
                       >
-                        <item.icon className={cn("size-4 shrink-0", active ? "text-primary" : "text-muted-foreground")} aria-hidden />
+                        <item.icon className={cn("size-4 shrink-0", active ? "text-saffron" : "text-sidebar-foreground/70")} aria-hidden />
                         {item.label}
                         {item.href.endsWith("/notifications") && unread > 0 && (
-                          <span className="ml-auto rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground tabular" aria-label={`${unread} unread`}>
+                          <span className="ml-auto rounded-sm bg-saffron px-1.5 text-xs font-bold text-band tabular" aria-label={`${unread} unread`}>
                             {unread}
                           </span>
                         )}
@@ -81,9 +81,9 @@ export function AppSidebar({ portal, onNavigate }: { portal: Portal; onNavigate?
         ))}
       </nav>
 
-      <div className="border-t p-3">
+      <div className="border-t border-sidebar-border p-3">
         <div className="flex items-center gap-2.5 rounded-md px-1 py-1">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-accent-foreground">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-white/15 text-xs font-semibold text-white">
             {session.name
               .replace(/^Dr\.\s*/, "")
               .split(" ")
@@ -92,8 +92,8 @@ export function AppSidebar({ portal, onNavigate }: { portal: Portal; onNavigate?
               .join("")}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-sm font-medium">{session.name}</p>
-            <p className="truncate text-xs text-muted-foreground">{ROLE_LABELS[session.role]}</p>
+            <p className="truncate text-sm font-semibold text-white">{session.name}</p>
+            <p className="truncate text-xs text-sidebar-foreground/75">{ROLE_LABELS[session.role]}</p>
           </div>
         </div>
       </div>

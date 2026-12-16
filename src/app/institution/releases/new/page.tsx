@@ -96,11 +96,11 @@ export default function ReleaseWizardPage() {
         ))}
       </ol>
 
-      <section className="space-y-5 rounded-xl border bg-card p-4 shadow-soft sm:p-6">
+      <section className="space-y-5 rounded-xl border bg-card p-4 sm:p-6">
         {step === 0 && (
           <>
             <div className="space-y-2">
-              <h2 className="text-sm font-semibold">Which deposit do you want released?</h2>
+              <h2 className="text-base font-bold">Which deposit do you want released?</h2>
               <div className="grid gap-2 sm:grid-cols-3">
                 {obligations.map((o) => {
                   const available = instruments.filter((i) => i.obligationId === o.id && i.status === "active").length;
@@ -123,7 +123,7 @@ export default function ReleaseWizardPage() {
             </div>
             {obligationId && (
               <div className="space-y-2">
-                <h2 className="text-sm font-semibold">Instruments</h2>
+                <h2 className="text-base font-bold">Instruments</h2>
                 <ul className="divide-y rounded-lg border">
                   {instruments
                     .filter((i) => i.obligationId === obligationId && !["replaced", "archived"].includes(i.status))
@@ -145,13 +145,13 @@ export default function ReleaseWizardPage() {
                               className="size-4 accent-[var(--primary)]"
                             />
                             <span className="min-w-0 flex-1">
-                              <span className="block truncate font-mono text-[13px]">{i.instrumentNo}</span>
+                              <span className="block truncate font-mono text-[0.8125rem]">{i.instrumentNo}</span>
                               <span className="text-xs text-muted-foreground">
                                 {i.bankName} · matures <DateText date={i.maturityDate} />
                               </span>
                             </span>
                             <MoneyText paise={i.amountPaise} className="text-sm" />
-                            <StatusBadge status={instrumentDisplayStatus(i, today)} className="h-5 text-[11px]" noHint />
+                            <StatusBadge status={instrumentDisplayStatus(i, today)} className="h-5 text-xs" noHint />
                           </label>
                         </li>
                       );
@@ -216,7 +216,7 @@ export default function ReleaseWizardPage() {
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">Instruments</dt>
-                <dd className="mt-0.5 font-mono text-[13px]">{chosen.map((i) => i.instrumentNo).join(", ")}</dd>
+                <dd className="mt-0.5 font-mono text-[0.8125rem]">{chosen.map((i) => i.instrumentNo).join(", ")}</dd>
               </div>
               <div>
                 <dt className="text-xs text-muted-foreground">Documents</dt>
@@ -257,7 +257,7 @@ function DocSlot({ code, label, hint, children }: { code: string; label: string;
   return (
     <div className="space-y-1.5">
       <p className="text-sm font-medium">
-        <span className="mr-1.5 font-mono text-[11px] text-muted-foreground">{code}</span>
+        <span className="mr-1.5 font-mono text-xs text-muted-foreground">{code}</span>
         {label}
       </p>
       {children}

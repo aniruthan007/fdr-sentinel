@@ -1,20 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Noto_Sans, Noto_Sans_Display, Noto_Sans_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { PrototypeBanner } from "@/components/prototype-banner";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// One family throughout: Noto Sans covers Latin, Devanagari and the rupee sign. Other scripts load on demand.
+const notoSans = Noto_Sans({ variable: "--font-noto-sans", subsets: ["latin"] });
+const notoDisplay = Noto_Sans_Display({ variable: "--font-noto-display", subsets: ["latin"], axes: ["wdth"] });
+const notoMono = Noto_Sans_Mono({ variable: "--font-noto-mono", subsets: ["latin"], preload: false });
 
 export const metadata: Metadata = {
   title: { default: "Deposit Docket — Security Deposit & FDR Management Portal (Prototype)", template: "%s · Deposit Docket" },
   description:
-    "Prototype portal for continuing security-deposit obligations, FDR instruments, replacements and releases. Every replacement linked. Every decision backed by current evidence. SIH 2026 · Team MAVERICKS (SIH1277). Synthetic data; not connected to AICTE or any bank.",
+    "Submit FDRs, check them against the receipt, track maturity and renewal, and process releases. SIH 2026 prototype for problem statement SIH26265 by Team MAVERICKS (SIH1277). Synthetic data; not connected to AICTE or any bank.",
   applicationName: "Deposit Docket",
   openGraph: {
-    title: "Deposit Docket — every replacement linked, every decision backed by current evidence",
-    description: "Replacement-impact checks, evidence-version reviews and stale-decision guards for security deposits. SIH 2026 prototype by Team MAVERICKS (SIH1277) — synthetic data only.",
+    title: "Deposit Docket — every security deposit, accounted for until it is released",
+    description: "Security deposit and FDR portal for problem statement SIH26265. SIH 2026 prototype by Team MAVERICKS (SIH1277) — synthetic data only.",
     type: "website",
     siteName: "Deposit Docket",
   },
@@ -23,14 +25,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f9fafb" },
-    { media: "(prefers-color-scheme: dark)", color: "#13151c" },
+    { media: "(prefers-color-scheme: light)", color: "#0a2347" },
+    { media: "(prefers-color-scheme: dark)", color: "#071a36" },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${notoSans.variable} ${notoDisplay.variable} ${notoMono.variable}`} suppressHydrationWarning>
       <body className="flex h-dvh flex-col overflow-hidden antialiased">
         <a
           href="#main"

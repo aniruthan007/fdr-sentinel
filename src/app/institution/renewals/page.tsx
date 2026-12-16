@@ -82,15 +82,15 @@ export default function RenewalsPage() {
 
       {inProgress.length > 0 && (
         <Section title="Renewals under review">
-          <ul className="divide-y overflow-hidden rounded-xl border bg-card shadow-soft">
+          <ul className="divide-y overflow-hidden rounded-xl border bg-card">
             {inProgress.map((i) => (
               <li key={i.id}>
                 <button type="button" onClick={() => router.push(hrefFor(i))} className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-muted/50">
                   <span className="min-w-0">
-                    <span className="block truncate font-mono text-[13px]">{i.instrumentNo}</span>
+                    <span className="block truncate font-mono text-[0.8125rem]">{i.instrumentNo}</span>
                     <span className="text-xs text-muted-foreground">Renews {d.instruments.find((p) => p.id === i.predecessorInstrumentId)?.instrumentNo}</span>
                   </span>
-                  <StatusBadge status={i.status} className="h-5 text-[11px]" noHint />
+                  <StatusBadge status={i.status} className="h-5 text-xs" noHint />
                 </button>
               </li>
             ))}
@@ -101,7 +101,7 @@ export default function RenewalsPage() {
       <Section title="Renewal lineage">
         <div className="space-y-4">
           {chains.map((chain) => (
-            <div key={chain[0].id} className="rounded-xl border bg-card p-4 shadow-soft">
+            <div key={chain[0].id} className="rounded-xl border bg-card p-4">
               <LineageChain chain={chain} data={d} today={today} hrefFor={hrefFor} />
             </div>
           ))}

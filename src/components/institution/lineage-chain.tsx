@@ -17,7 +17,7 @@ function CoverLine({ data, inst }: { data: Pick<DemoData, "renewals">; inst: Fin
   const accepted = acceptanceOf(data, inst.id);
   if (!p && !accepted) return null;
   return (
-    <p className="mt-0.5 text-[11px] text-muted-foreground">
+    <p className="mt-0.5 text-xs text-muted-foreground">
       {p && (
         <>
           Cover <DateText date={p.from} /> – {p.to ? <DateText date={p.to} /> : "open"}
@@ -45,11 +45,11 @@ export function LineageChain({ chain, data, currentId, today, hrefFor }: { chain
               current ? "border-primary/50 ring-2 ring-primary/15" : hrefFor && "hover:border-primary/30",
             )}
           >
-            <p className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+            <p className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
               Generation {i + 1}
-              <StatusBadge status={instrumentDisplayStatus(inst, today)} label={acceptanceBadgeLabel(data, inst, today)} className="h-5 text-[10px]" noHint />
+              <StatusBadge status={instrumentDisplayStatus(inst, today)} label={acceptanceBadgeLabel(data, inst, today)} className="h-5 text-[0.6875rem]" noHint />
             </p>
-            <p className="mt-1 truncate font-mono text-[13px]">{inst.instrumentNo}</p>
+            <p className="mt-1 truncate font-mono text-[0.8125rem]">{inst.instrumentNo}</p>
             <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
               <MoneyText paise={inst.amountPaise} compact />
               <span>
